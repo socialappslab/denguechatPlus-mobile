@@ -16,6 +16,7 @@ import { StarsSection } from "@/components/profile/StarsSection";
 import { CheckTeam } from "@/components/segments/CheckTeam";
 import { ScrollView, View } from "@/components/themed";
 import { useMyVisitsQuery } from "@/hooks/useMyVisitsQuery";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 import { useStore } from "@/hooks/useStore";
 
@@ -48,10 +49,10 @@ const Profile = () => {
     avatarSheetRef.current?.present();
   }
 
-  async function handleRefresh() {
+  const pullToRefresh = usePullToRefresh(() =>
     // The brigade can change from the web, and offline we keep the cached one.
-    await Promise.all([fetchUserProfile().catch(() => {}), myVisits.refetch()]);
-  }
+    Promise.all([fetchUserProfile().catch(() => {}), myVisits.refetch()]),
+  );
 
   if (!userProfile) return <View />;
 
@@ -64,7 +65,7 @@ const Profile = () => {
       <ScrollView
         className="p-5"
         refreshControl={
-          <RefreshControl refreshing={false} onRefresh={handleRefresh} />
+          <RefreshControl {...pullToRefresh} />
         }
       >
         <ProfileHeader

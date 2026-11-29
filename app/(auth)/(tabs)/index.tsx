@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CheckTeam } from "@/components/segments/CheckTeam";
@@ -18,6 +18,7 @@ import { UserAvatar } from "@/components/segments/UserAvatar";
 import { RefreshControl } from "react-native-gesture-handler";
 import { useQuery } from "@tanstack/react-query";
 import { axios } from "@/config/axios";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 import { useHouseBlockLabel } from "@/hooks/useHouseBlockLabel";
 import { useStore } from "@/hooks/useStore";
@@ -101,22 +102,13 @@ export default function Profile() {
   const brigadePoints = useBrigadePointsQuery(teamId ?? null);
   useRefreshOnFocus(brigadePoints.refetch);
 
-  const refetchAll = useCallback(async () => {
+  const pullToRefresh = usePullToRefresh(async () => {
     // The brigade can change from the web, and offline we keep the cached one.
     await fetchUserProfile().catch(() => {});
     if (teamId && wedgeId && sectorId) await report.refetch();
     if (userProfile) await team.refetch();
     if (teamId) await brigadePoints.refetch();
-  }, [
-    fetchUserProfile,
-    teamId,
-    wedgeId,
-    sectorId,
-    report,
-    userProfile,
-    team,
-    brigadePoints,
-  ]);
+  });
 
   // NOTE: maybe we can generalize this in the future, we have the same thing at `(tabs)/visits.tsx`
   const colorPercentages = useMemo(() => {
@@ -136,7 +128,7 @@ export default function Profile() {
   return (
     <ScrollView
       refreshControl={
-        <RefreshControl refreshing={report.isLoading} onRefresh={refetchAll} />
+        <RefreshControl {...pullToRefresh} />
       }
     >
       <CheckTeam view="profile">

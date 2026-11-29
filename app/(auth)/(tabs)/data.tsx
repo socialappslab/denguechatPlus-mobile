@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { axios } from "@/config/axios";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useStore } from "@/hooks/useStore";
 import { useQuery } from "@tanstack/react-query";
 import { Dispatch, SetStateAction, useState } from "react";
@@ -208,6 +209,7 @@ export default function Data() {
   // @ts-expect-error
   const wedgeId = userProfile?.userProfile?.team?.wedge_id;
   const stats = useStatsQuery(wedgeId, dateRange);
+  const pullToRefresh = usePullToRefresh(stats.refetch);
 
   type LocalizedItem = { name_es: string; name_en: string; name_pt: string };
   function getLocalizedName(item: LocalizedItem): string {
@@ -385,10 +387,7 @@ export default function Data() {
   return (
     <ScrollView
       refreshControl={
-        <RefreshControl
-          refreshing={stats.isLoading}
-          onRefresh={stats.refetch}
-        />
+        <RefreshControl {...pullToRefresh} />
       }
     >
       <View style={{ padding }}>
