@@ -9,7 +9,7 @@
 
 ## Architecture
 
-- **Framework**: Expo SDK 55 with Expo Router (file-based routing in `app/`)
+- **Framework**: Expo SDK 57 with Expo Router (file-based routing in `app/`)
 - **State**: Zustand with immer middleware (`hooks/useStore.ts`), React Query for server state
 - **API**: Axios configured in `config/axios.ts`, base URL from `EXPO_PUBLIC_API_URL`
 - **Styling**: NativeWind (TailwindCSS for React Native)
@@ -38,3 +38,7 @@
   - https://gifted-charts.web.app/piechart
   - https://gifted-charts.web.app/radarchart
   - https://gifted-charts.web.app/popnpyramid
+- Some installed Expo skills give generic advice that conflicts with our stack.
+  Keep using the axios instance from `@/config/axios` (not `expo/fetch`) and
+  `@gorhom/bottom-sheet` for sheets (not `@expo/ui` BottomSheet) until we
+  decide to migrate.
