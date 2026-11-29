@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef, useMemo } from "react";
-import { useRouter } from "expo-router";
+import { useState, useRef, useMemo } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { deserialize } from "jsonapi-fractal";
 import {
   FlatList,
   ListRenderItem,
@@ -9,18 +8,12 @@ import {
   RefreshControl,
   TouchableOpacity,
 } from "react-native";
-import { useIsFocused } from "expo-router/react-navigation";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
+import { useQueryClient } from "@tanstack/react-query";
 import Toast from "react-native-toast-message";
 import * as Sentry from "@sentry/react-native";
 
-import {
-  Text,
-  View,
-  SafeAreaView,
-  Loading,
-  PostItem,
-} from "@/components/themed";
+import { Button, Text, View, Loading, PostItem } from "@/components/themed";
 import { Post } from "@/types";
 import Colors from "@/constants/Colors";
 import { axios } from "@/config/axios";
@@ -29,238 +22,95 @@ import { SimpleSelectableChip } from "@/components/themed/SelectableChip";
 import CommentsSheet from "@/components/segments/CommentsSheet";
 import { ClosableBottomSheet } from "@/components/themed/ClosableBottomSheet";
 import { ActionItem } from "@/components/themed/ActionItem";
-import { Button } from "@/components/themed";
 import { useStore } from "@/hooks/useStore";
-
-type PostState = Record<
-  string,
-  {
-    post: Post;
-    commentsCount: number;
-    likedByUser: boolean;
-    likesCount: number;
-    loadingLike: boolean;
-  }
->;
+import {
+  updatePaginatedItem,
+  usePaginatedList,
+} from "@/hooks/usePaginatedList";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
+import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 
 export default function Chat() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const userProfile = useStore((state) => state.userProfile);
+  const myTeamId = (userProfile?.userProfile?.team as Team)?.id;
 
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-
-  const isFocused = useIsFocused();
-  const [all, setAll] = useState<boolean>(true);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-
-  const [dataList, setDataList] = useState<Post[]>([]);
-  const [state, setState] = useState<PostState>({});
-
-  const [selectedPost, setSelectedPost] = useState<Post>();
-  const [loading, setLoading] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState("");
-  const [hasMore, setHasMore] = useState(true);
-
   const bottomSheetModalDeleteRef = useRef<BottomSheetModal>(null);
   const bottomSheetModalOptionsRef = useRef<BottomSheetModal>(null);
-  const [unmountOptions, setUnmountOptions] = useState<boolean>(false);
   const snapPointsDelete = useMemo(() => ["45%"], []);
   const snapPointsOptions = useMemo(() => ["24%"], []);
 
-  const [deleteLoading, setDeleteLoading] = useState<boolean>(false);
+  const [all, setAll] = useState(true);
+  const [selectedPost, setSelectedPost] = useState<Post>();
+  const [pendingLikes, setPendingLikes] = useState<ReadonlySet<number>>(
+    new Set(),
+  );
+  const [unmountOptions, setUnmountOptions] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
-  const router = useRouter();
+  const teamId = all ? undefined : myTeamId;
+  const posts = usePaginatedList<Post>(["posts", { teamId }], (page) =>
+    axios.get("posts", {
+      headers: { source: "mobile" },
+      params: {
+        "filter[team_id]": teamId,
+        "page[number]": page,
+        "page[size]": 6,
+        sort: "created_at",
+        order: "desc",
+      },
+    }),
+  );
+  useRefreshOnFocus(posts.refetch);
+  const pullToRefresh = usePullToRefresh(posts.refetch);
 
-  const fetchData = async (page: number, teamId?: number) => {
-    setError("");
+  useFocusEffect(() => {
+    setUnmountOptions(false);
+  });
+
+  function updatePost(id: number, update: (post: Post) => Post) {
+    updatePaginatedItem<Post>(queryClient, ["posts"], id, update);
+  }
+
+  function toggleLike(post: Post): Post {
+    return {
+      ...post,
+      likedByUser: !post.likedByUser,
+      likesCount: (post.likesCount ?? 0) + (post.likedByUser ? -1 : 1),
+    };
+  }
+
+  const updateCommentCount = (diff: number) => {
+    if (!selectedPost) return;
+    updatePost(selectedPost.id, (post) => ({
+      ...post,
+      commentsCount: (post.commentsCount ?? 0) + diff,
+    }));
+  };
+
+  const handlePressLike = async (id: number) => {
+    setPendingLikes((prev) => new Set(prev).add(id));
+    updatePost(id, toggleLike);
     try {
-      const response = await axios.get("posts", {
-        headers: {
-          source: "mobile",
-        },
-        params: {
-          "filter[team_id]": teamId,
-          "page[number]": page,
-          "page[size]": 6,
-          sort: "created_at",
-          order: "desc",
-        },
-      });
-
-      const data = response.data;
-      if (data) {
-        const deserializedData = deserialize<Post>(data);
-        if (!deserializedData || !Array.isArray(deserializedData)) return;
-
-        if (page === 1) {
-          const uniqueList = Array.from(
-            new Set(deserializedData.map((item) => item.id)),
-          )
-            .map((id) => deserializedData.find((item) => item.id === id))
-            .filter((item): item is Post => item !== undefined);
-
-          setState((prevState) => {
-            const newState = { ...prevState };
-            uniqueList.forEach((post) => {
-              newState[`${post.id}`] = {
-                post: post,
-                commentsCount: post.commentsCount || 0,
-                likedByUser: post.likedByUser ?? false,
-                likesCount: post.likesCount ?? 0,
-                loadingLike: false,
-              };
-            });
-
-            return newState;
-          });
-
-          setDataList(uniqueList);
-        } else {
-          setDataList((prevData) => {
-            let updatedList = [...prevData, ...deserializedData];
-
-            const uniqueList = Array.from(
-              new Set(updatedList.map((item) => item.id)),
-            )
-              .map((id) => updatedList.find((item) => item.id === id))
-              .filter((item): item is Post => item !== undefined);
-
-            setState((prevState) => {
-              const newState = { ...prevState };
-              uniqueList.forEach((post) => {
-                newState[`${post.id}`] = {
-                  post: post,
-                  commentsCount: post.commentsCount || 0,
-                  likedByUser: post.likedByUser ?? false,
-                  likesCount: post.likesCount ?? 0,
-                  loadingLike: false,
-                };
-              });
-
-              return newState;
-            });
-
-            return uniqueList;
-          });
-        }
-
-        // console.log("data.links>>>", data.links);
-        setHasMore(data.links?.self !== data.links?.last);
-      }
+      await axios.post(`posts/${id}/like`);
     } catch (error) {
       console.error(error);
       Sentry.captureException(error);
-      setError(t("errorCodes.generic"));
+      updatePost(id, toggleLike);
     } finally {
-      setLoading(false);
-      setLoadingMore(false);
+      setPendingLikes((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
     }
-  };
-
-  const handleFilterChange = (all: boolean) => {
-    setAll(all);
-    setCurrentPage(1);
-    setHasMore(true);
-    setLoading(true);
-    fetchData(
-      1,
-      all ? undefined : (userProfile?.userProfile?.team as Team)?.id,
-    );
-  };
-
-  const loadMoreData = () => {
-    if (!loadingMore && !loading && hasMore && !error) {
-      setLoadingMore(true);
-      const nextPage = currentPage + 1;
-      console.log("loadMoreData>>>> ", nextPage);
-      setCurrentPage(nextPage);
-      fetchData(
-        nextPage,
-        all ? undefined : (userProfile?.userProfile?.team as Team)?.id,
-      );
-    }
-  };
-
-  const renderSpinner = () => {
-    if (!loadingMore) return null;
-    return (
-      <View className="py-4">
-        <Loading />
-      </View>
-    );
   };
 
   const onPressNewPost = () => {
     router.push("/new-post");
-  };
-
-  const updateCommentCount = (diff: number) => {
-    if (selectedPost) {
-      setState((prev) => {
-        const newState = { ...prev };
-        const post = newState[`${selectedPost.id}`];
-        if (!post) return prev;
-        post.commentsCount += diff;
-        return newState;
-      });
-    }
-  };
-
-  const firstLoad = () => {
-    setDataList([]);
-    setHasMore(true);
-    setCurrentPage(1);
-    fetchData(
-      1,
-      all ? undefined : (userProfile?.userProfile?.team as Team)?.id,
-    );
-    setUnmountOptions(false);
-  };
-
-  useEffect(() => {
-    if (isFocused) {
-      firstLoad();
-    }
-  }, [isFocused]);
-
-  const handlePressLike = async (id: number) => {
-    try {
-      setState((prev) => {
-        const newState = { ...prev };
-        const post = newState[`${id}`];
-        if (!post) return prev;
-        post.likedByUser = !post.likedByUser;
-        post.likesCount = prev[`${id}`].likedByUser
-          ? prev[`${id}`].likesCount + 1
-          : prev[`${id}`].likesCount - 1;
-        post.loadingLike = true;
-        return newState;
-      });
-      await axios.post(`posts/${id}/like`);
-      console.log("Post liked:");
-      setState((prev) => {
-        const newState = { ...prev };
-        const post = newState[`${id}`];
-        if (!post) return prev;
-        post.loadingLike = false;
-        return newState;
-      });
-    } catch (error) {
-      console.error(error);
-      Sentry.captureException(error);
-      setState((prev) => {
-        const newState = { ...prev };
-        const post = newState[`${id}`];
-        if (!post) return prev;
-        post.likedByUser = !post.likedByUser;
-        post.likesCount = prev[`${id}`].likedByUser
-          ? prev[`${id}`].likesCount - 1
-          : prev[`${id}`].likesCount + 1;
-        post.loadingLike = false;
-        return newState;
-      });
-    }
   };
 
   const onPressOptions = (post: Post) => {
@@ -268,53 +118,24 @@ export default function Chat() {
     bottomSheetModalOptionsRef.current?.present();
   };
 
-  const renderItem: ListRenderItem<Post> = ({ item: post }) => {
-    const key = String(post.id);
-    return (
-      <PostItem
-        key={key}
-        post={post}
-        onPressComments={() => handlePressComments(post)}
-        onPressOptions={() => onPressOptions(post)}
-        onPressLike={handlePressLike}
-        likedByUser={state[key]?.likedByUser}
-        likesCount={state[key]?.likesCount}
-        loadingLike={state[key]?.loadingLike}
-        commentsCount={state[key]?.commentsCount}
-      />
-    );
-  };
-
-  const showNoResultsOrErrors = () => {
-    if (error) {
-      return (
-        <View className="flex flex-1 items-center justify-center">
-          <Text className="font-thin">{error}</Text>
-        </View>
-      );
-    }
-    if (!loading && dataList?.length === 0 && !hasMore) {
-      return (
-        <View className="flex flex-1 items-center justify-center">
-          <Text className="font-thin">{t("chat.empty")}</Text>
-        </View>
-      );
-    }
-    return null;
-  };
-
-  const handlePressAll = () => {
-    handleFilterChange(true);
-  };
-
-  const handlePressMyBrigade = () => {
-    handleFilterChange(false);
-  };
-
   const handlePressComments = (post: Post) => {
     setSelectedPost(post);
     bottomSheetModalRef.current?.present();
   };
+
+  const renderItem: ListRenderItem<Post> = ({ item: post }) => (
+    <PostItem
+      key={String(post.id)}
+      post={post}
+      onPressComments={() => handlePressComments(post)}
+      onPressOptions={() => onPressOptions(post)}
+      onPressLike={handlePressLike}
+      likedByUser={post.likedByUser ?? false}
+      likesCount={post.likesCount ?? 0}
+      loadingLike={pendingLikes.has(post.id)}
+      commentsCount={post.commentsCount ?? 0}
+    />
+  );
 
   const handlePressCancel = () => {
     bottomSheetModalDeleteRef.current?.close();
@@ -336,7 +157,7 @@ export default function Chat() {
       setDeleteLoading(true);
       await axios.delete(`posts/${selectedPost?.id}`);
 
-      firstLoad();
+      void queryClient.invalidateQueries({ queryKey: ["posts"] });
       handlePressCancel();
 
       Toast.show({
@@ -369,44 +190,56 @@ export default function Chat() {
             className="mr-2"
             label={t("chat.visibility.all")}
             checked={all}
-            onPressElement={handlePressAll}
+            onPressElement={() => setAll(true)}
           />
           <SimpleSelectableChip
             label={t("chat.visibility.myBrigade")}
             checked={!all}
-            disabled={!(userProfile?.userProfile?.team as Team)?.id}
-            onPressElement={handlePressMyBrigade}
+            disabled={!myTeamId}
+            onPressElement={() => setAll(false)}
           />
         </View>
-        {loading && !loadingMore && (
+        {posts.isLoading ? (
           <View className="flex flex-1 items-center justify-center">
             <Loading />
           </View>
-        )}
-        {!loading && (
+        ) : (
           <FlatList
             contentContainerStyle={{ paddingBottom: 30 }}
-            data={dataList}
+            data={posts.items}
             refreshControl={
               <RefreshControl
                 progressViewOffset={Platform.OS === "ios" ? 20 : undefined}
-                refreshing={loadingMore}
-                onRefresh={firstLoad}
                 colors={[Colors.light.primary]}
                 tintColor={Colors.light.primary}
+                {...pullToRefresh}
               />
             }
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
             renderItem={renderItem}
-            keyExtractor={(item: Post, index: number) => String(item.id)}
+            keyExtractor={(item) => String(item.id)}
             onEndReached={({ distanceFromEnd }) => {
               if (distanceFromEnd === 0) return;
-              loadMoreData();
+              if (posts.hasNextPage && !posts.isFetchingNextPage) {
+                posts.fetchNextPage();
+              }
             }}
             onEndReachedThreshold={0.5}
-            ListEmptyComponent={showNoResultsOrErrors}
-            ListFooterComponent={dataList.length ? renderSpinner : undefined}
+            ListEmptyComponent={
+              <View className="flex flex-1 items-center justify-center">
+                <Text className="font-thin">
+                  {posts.isError ? t("errorCodes.generic") : t("chat.empty")}
+                </Text>
+              </View>
+            }
+            ListFooterComponent={
+              posts.isFetchingNextPage ? (
+                <View className="py-4">
+                  <Loading />
+                </View>
+              ) : null
+            }
           />
         )}
       </View>
