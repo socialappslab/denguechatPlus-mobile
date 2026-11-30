@@ -38,6 +38,7 @@ function getAppVariant(): AppVariant {
 }
 
 const interFonts = [
+  { weight: 300, file: "300Light/Inter_300Light.ttf" },
   { weight: 400, file: "400Regular/Inter_400Regular.ttf" },
   { weight: 500, file: "500Medium/Inter_500Medium.ttf" },
   { weight: 600, file: "600SemiBold/Inter_600SemiBold.ttf" },

@@ -228,7 +228,7 @@ export default function Chat() {
             onEndReachedThreshold={0.5}
             ListEmptyComponent={
               <View className="flex flex-1 items-center justify-center">
-                <Text className="font-thin">
+                <Text className="font-light">
                   {posts.isError ? t("errorCodes.generic") : t("chat.empty")}
                 </Text>
               </View>

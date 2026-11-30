@@ -194,7 +194,7 @@ function CustomDrawerContent() {
             <View className="flex flex-1 flex-row items-center">
               <View className="flex flex-1 flex-col">
                 <Text>{`${userProfile?.userProfile?.firstName} ${userProfile?.userProfile?.lastName}`}</Text>
-                <Text className="text-sm font-thin">
+                <Text className="text-sm font-light">
                   {userProfile?.username}
                 </Text>
               </View>

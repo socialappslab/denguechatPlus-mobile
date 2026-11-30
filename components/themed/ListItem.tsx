@@ -48,14 +48,14 @@ export function ListItem(props: ListItemProps) {
           <Text className={`${disabled ? "opacity-60" : ""}`}>{title}</Text>
           {filled && (
             <Text
-              className={`text-sm font-thin ${disabled ? "opacity-60" : ""}`}
+              className={`text-sm font-light ${disabled ? "opacity-60" : ""}`}
             >
               {filled}
             </Text>
           )}
           {!filled && emptyString && (
             <Text
-              className={`text-sm font-thin opacity-80 ${disabled ? "opacity-40" : ""}`}
+              className={`text-sm font-light opacity-80 ${disabled ? "opacity-40" : ""}`}
             >
               {emptyString}
             </Text>
