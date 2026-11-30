@@ -4,7 +4,8 @@ import {
   useController,
   UseControllerProps,
 } from "react-hook-form";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "../themed";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons/static";
 import { useTranslation } from "react-i18next";
 

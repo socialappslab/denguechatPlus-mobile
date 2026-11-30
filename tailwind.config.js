@@ -33,15 +33,6 @@ module.exports = {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        inter: ["Inter-Regular", "sans-serif"],
-      },
-      fontWeight: {
-        normal: "400", // Inter-Regular
-        medium: "500", // Inter-Medium
-        semibold: "600", // Inter-SemiBold
-        bold: "700", // Inter-Bold
-      },
       colors: {
         primary: "#067507",
         fieldBorder: "#D0D5DD",

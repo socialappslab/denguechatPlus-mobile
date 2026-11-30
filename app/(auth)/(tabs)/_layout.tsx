@@ -59,7 +59,7 @@ export default function TabLayout({ lightColor, darkColor }: ThemeProps) {
           backgroundColor: Colors["light"].backgroundTabs,
         },
         tabBarActiveTintColor: Colors["light"].tint,
-        tabBarLabelStyle: { fontFamily: "Inter-Bold" },
+        tabBarLabelStyle: { fontWeight: "700" },
       }}
     >
       <Tabs.Screen

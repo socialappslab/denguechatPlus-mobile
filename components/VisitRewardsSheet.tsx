@@ -10,12 +10,12 @@ import { useTranslation } from "react-i18next";
 import {
   Pressable,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Text } from "@/components/themed";
 import { RewardMedal } from "@/components/rewards/RewardMedal";
 import { RewardProgress } from "@/components/rewards/RewardProgress";
 import { useAvatarsQuery, useChangeAvatar } from "@/hooks/useAvatar";

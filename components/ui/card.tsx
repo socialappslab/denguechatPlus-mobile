@@ -1,6 +1,7 @@
 import { styled } from "nativewind";
 import { PropsWithChildren } from "react";
-import { StyleProp, Text, TextStyle, View, ViewStyle } from "react-native";
+import { StyleProp, TextStyle, View, ViewStyle } from "react-native";
+import { Text } from "@/components/themed";
 
 const Card = styled(function ({
   style,

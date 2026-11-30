@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { axios } from "@/config/axios";
+import { fontFamily } from "@/constants/Styles";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useStore } from "@/hooks/useStore";
 import { useQuery } from "@tanstack/react-query";
@@ -385,11 +386,7 @@ export default function Data() {
     ) * 1.5;
 
   return (
-    <ScrollView
-      refreshControl={
-        <RefreshControl {...pullToRefresh} />
-      }
-    >
+    <ScrollView refreshControl={<RefreshControl {...pullToRefresh} />}>
       <View style={{ padding }}>
         <View className="items-center">
           <Picker
@@ -516,10 +513,15 @@ export default function Data() {
                   maxValue={containerTypesMaxValue}
                   topLabelTextStyle={{
                     color: "#111827",
+                    fontFamily,
                     fontSize: 12,
                     marginBottom: 2,
                   }}
-                  yAxisTextStyle={{ color: "#6B7280", fontSize: 11 }}
+                  yAxisTextStyle={{
+                    color: "#6B7280",
+                    fontSize: 11,
+                    fontFamily,
+                  }}
                 />
               </View>
               <View className="flex-row flex-wrap mt-4" style={{ gap: 12 }}>
@@ -552,10 +554,15 @@ export default function Data() {
                   maxValue={containersMaxValue}
                   topLabelTextStyle={{
                     color: "#111827",
+                    fontFamily,
                     fontSize: 12,
                     marginBottom: 2,
                   }}
-                  yAxisTextStyle={{ color: "#6B7280", fontSize: 11 }}
+                  yAxisTextStyle={{
+                    color: "#6B7280",
+                    fontSize: 11,
+                    fontFamily,
+                  }}
                 />
               </View>
               <View className="flex-row flex-wrap mt-4" style={{ gap: 12 }}>
@@ -583,8 +590,16 @@ export default function Data() {
                   stackData={riskChartData}
                   adjustToWidth
                   maxValue={riskMaxValue}
-                  yAxisTextStyle={{ color: "#6B7280", fontSize: 11 }}
-                  xAxisLabelTextStyle={{ color: "#6B7280", fontSize: 11 }}
+                  yAxisTextStyle={{
+                    color: "#6B7280",
+                    fontSize: 11,
+                    fontFamily,
+                  }}
+                  xAxisLabelTextStyle={{
+                    color: "#6B7280",
+                    fontSize: 11,
+                    fontFamily,
+                  }}
                   renderTooltip={(item: RiskChartData) => (
                     <View className="bg-white rounded-lg p-2 shadow-md border border-gray-200">
                       <View className="flex-row items-center mb-1">

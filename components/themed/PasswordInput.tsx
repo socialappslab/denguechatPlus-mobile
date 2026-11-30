@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { TextInput as DefaultTextInput, View, Pressable } from "react-native";
-import { FontFamily } from "@/constants/Styles";
+import { fontFamily } from "@/constants/Styles";
 
 import { useThemeColor } from "@/components/themed/useThemeColor";
 import { TextInputProps } from "@/components/themed/TextInput";
@@ -35,7 +35,7 @@ export function PasswordInput(props: TextInputProps) {
           {
             backgroundColor,
             color,
-            fontFamily: FontFamily.regular,
+            fontFamily,
           },
           style,
         ]}

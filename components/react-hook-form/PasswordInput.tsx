@@ -6,9 +6,10 @@ import {
 } from "react-hook-form";
 import {
   PasswordInput as ThemedPasswordInput,
+  Text,
   TextInputProps,
 } from "../themed";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 type Props<T extends FieldValues> = UseControllerProps<T> &
   TextInputProps & { label?: string; required?: boolean; helperText?: string };

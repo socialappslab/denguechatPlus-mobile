@@ -4,8 +4,8 @@ import {
   UseControllerProps,
   useController,
 } from "react-hook-form";
-import { TextInput as ThemedTextInput, TextInputProps } from "../themed";
-import { Text, View } from "react-native";
+import { Text, TextInput as ThemedTextInput, TextInputProps } from "../themed";
+import { View } from "react-native";
 
 type Props<T extends FieldValues> = UseControllerProps<T> &
   TextInputProps & { label?: string; required?: boolean };

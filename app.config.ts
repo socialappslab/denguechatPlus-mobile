@@ -37,6 +37,16 @@ function getAppVariant(): AppVariant {
   return appVariant;
 }
 
+const interFonts = [
+  { weight: 400, file: "400Regular/Inter_400Regular.ttf" },
+  { weight: 500, file: "500Medium/Inter_500Medium.ttf" },
+  { weight: 600, file: "600SemiBold/Inter_600SemiBold.ttf" },
+  { weight: 700, file: "700Bold/Inter_700Bold.ttf" },
+].map(({ weight, file }) => ({
+  weight,
+  path: `./node_modules/@expo-google-fonts/inter/${file}`,
+}));
+
 const appVariant = getAppVariant();
 const { name, appId, icon } = appVariantSettings[appVariant];
 
@@ -67,7 +77,15 @@ const config: ExpoConfig = {
         addGeneratedScheme: appVariant === "development",
       },
     ],
-    "expo-font",
+    [
+      "expo-font",
+      {
+        ios: { fonts: interFonts.map(({ path }) => path) },
+        android: {
+          fonts: [{ fontFamily: "Inter", fontDefinitions: interFonts }],
+        },
+      },
+    ],
     "@react-native-vector-icons/material-design-icons",
     "expo-asset",
     "expo-image",

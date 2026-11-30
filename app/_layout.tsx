@@ -1,14 +1,6 @@
-import {
-  useFonts,
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-} from "@expo-google-fonts/inter";
 import { Stack } from "expo-router";
 import Toast from "react-native-toast-message";
 
-import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import "react-native-reanimated";
 
@@ -44,20 +36,10 @@ export const unstable_settings = {
   initialRouteName: "(auth)/(tabs)/index",
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
-
 function RootLayout() {
   const { i18n } = useTranslation();
 
   const locales = useLocales();
-
-  const [areFontsLoaded, fontLoadError] = useFonts({
-    "Inter-Bold": Inter_700Bold,
-    "Inter-Medium": Inter_500Medium,
-    "Inter-SemiBold": Inter_600SemiBold,
-    "Inter-Regular": Inter_400Regular,
-  });
 
   useEffect(() => {
     const currentDeviceLocale = locales[0].languageCode;
@@ -66,16 +48,6 @@ function RootLayout() {
     i18n.changeLanguage(currentDeviceLocale);
     moment.locale([currentDeviceLocale, "en"]);
   }, [locales, i18n]);
-
-  useEffect(() => {
-    if (areFontsLoaded || fontLoadError) {
-      SplashScreen.hideAsync();
-    }
-  }, [areFontsLoaded, fontLoadError]);
-
-  if (!areFontsLoaded && !fontLoadError) {
-    return null;
-  }
 
   return <RootLayoutNav />;
 }

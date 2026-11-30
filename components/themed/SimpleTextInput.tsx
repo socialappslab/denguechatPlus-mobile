@@ -1,7 +1,7 @@
 import { TextInput as DefaultTextInput } from "react-native";
 
 import { ThemeProps, useThemeColor } from "@/components/themed/useThemeColor";
-import { FontFamily } from "@/constants/Styles";
+import { fontFamily } from "@/constants/Styles";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 
 export type SimpleTextInputProps = ThemeProps &
@@ -27,7 +27,7 @@ export function SimpleTextInput(props: SimpleTextInputProps) {
     "background",
   );
   const color = useThemeColor({ dark: lightColor, light: darkColor }, "text");
-  const styleInput = { backgroundColor, color, fontFamily: FontFamily.regular };
+  const styleInput = { backgroundColor, color, fontFamily };
 
   if (isSheet) {
     return (

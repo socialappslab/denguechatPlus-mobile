@@ -1,6 +1,7 @@
 import { styled } from "nativewind";
 import { PropsWithChildren } from "react";
-import { View, Text, TextStyle, StyleProp, ViewStyle } from "react-native";
+import { View, TextStyle, StyleProp, ViewStyle } from "react-native";
+import { Text } from "@/components/themed";
 
 const CircularCounter = styled(function ({
   style,
