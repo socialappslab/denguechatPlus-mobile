@@ -373,13 +373,11 @@
         "yellow": "Yellow Sites",
         "red": "Red Sites"
       },
-      "teamLeader": "Facilitator",
       "facilitador": "Facilitator",
       "cards": {
         "numberVisits": "Number of visits",
         "numberSites": "Number of sites",
-        "numberThisWeek": "this week",
-        "participants": "Brigade participants"
+        "numberThisWeek": "this week"
       },
       "joinBrigade": {
         "messages": {
@@ -388,10 +386,38 @@
           "profile": "To see more information, you need to join a brigade. Talk to a facilitator to join one."
         },
         "action": "Join a brigade"
+      },
+      "heading": "My brigade",
+      "totalHouses": "Total houses in {{wedge}}",
+      "kpi": {
+        "housesWorked": "Houses worked",
+        "housesVisited": "Houses visited",
+        "containersRegistered": "Containers registered",
+        "positiveContainers": "Positive containers"
+      },
+      "points": "{{team}} points",
+      "houseStatus": {
+        "title": "House status",
+        "green": "Green houses",
+        "yellow": "Yellow houses",
+        "red": "Red houses"
+      },
+      "members": {
+        "title": "Brigade members",
+        "rewardsHeader": "Awards · Medals",
+        "workedHouses_one": "{{count}} house worked",
+        "workedHouses_other": "{{count}} houses worked",
+        "positives_one": "{{count}} positive",
+        "positives_other": "{{count}} positives",
+        "skins_zero": "No awards",
+        "skins_one": "{{count}} award",
+        "skins_other": "{{count}} awards",
+        "stars_zero": "No medals",
+        "stars_one": "{{count}} medal",
+        "stars_other": "{{count}} medals"
       }
     },
     "brigadistProfile": {
-      "pointsOf": "Points of",
       "roles": {
         "brigadista": "Brigade member",
         "facilitador": "Facilitator",
@@ -477,6 +503,16 @@
         "earned": "Earned",
         "missing": "{{count}} to go"
       }
+    },
+    "periods": {
+      "label": "Period",
+      "today": "Today",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} years"
     }
   }
 }

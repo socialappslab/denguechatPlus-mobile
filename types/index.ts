@@ -426,6 +426,9 @@ export interface TeamResponse {
         fullName: string;
         avatarUrl?: string | null;
         rol: "admin" | "brigadista" | "facilitador";
+        workedHouses: number;
+        positiveContainers: number;
+        rewards: MemberRewardTrack[];
       }[];
       organizations: {
         id: number;
@@ -480,6 +483,61 @@ export interface RewardTrack {
     remaining: number;
   } | null;
   levels: RewardLevel[];
+}
+
+export type EarnedRewardLevel = Pick<
+  RewardLevel,
+  | "id"
+  | "code"
+  | "name"
+  | "threshold"
+  | "position"
+  | "imageUrl"
+  | "colorPrimary"
+  | "colorSecondary"
+  | "colorBackground"
+  | "ringGradient"
+>;
+
+/** All-time earned levels of one reward track, as `GET /teams/:id` lists them per member. */
+export interface MemberRewardTrack {
+  code: string;
+  metric: RewardMetric;
+  earnedCount: number;
+  earned: EarnedRewardLevel[];
+}
+
+export interface JsonApiResource<T> {
+  data: { id: string; type: string; attributes: T };
+}
+
+export interface TeamStats {
+  housesVisited: number;
+  housesWorked: number;
+  containersRegistered: number;
+  positiveContainers: number;
+  wedgeTotalHouses: number;
+}
+
+export type RiskColor = "green" | "yellow" | "red";
+export type RiskCounts = Record<RiskColor, number>;
+
+export interface HouseBlockRisk {
+  start: RiskCounts;
+  end: RiskCounts;
+  transitions: { from: RiskColor; to: RiskColor; count: number }[];
+}
+
+export interface TarikiRankingRow {
+  position: number;
+  teamId: number;
+  name: string;
+  sectorName: string;
+  wedgeName: string | null;
+  houseBlockNames: string[];
+  tarikiHouses: number;
+  totalHouses: number;
+  mine: boolean;
 }
 
 export interface AvatarOption {

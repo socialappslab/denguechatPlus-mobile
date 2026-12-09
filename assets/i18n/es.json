@@ -375,13 +375,11 @@
         "yellow": "Sitios Amarillos",
         "red": "Sitios Rojos"
       },
-      "teamLeader": "Facilitador",
       "facilitador": "Facilitador",
       "cards": {
         "numberVisits": "Número de visitas",
         "numberSites": "Número de sitios",
-        "numberThisWeek": "esta semana",
-        "participants": "Participantes de brigada"
+        "numberThisWeek": "esta semana"
       },
       "joinBrigade": {
         "messages": {
@@ -390,10 +388,38 @@
           "profile": "Para ver más información, necesitas unirte a una brigada. Habla con un facilitador para unirte a una."
         },
         "action": "Únete a una brigada"
+      },
+      "heading": "Mi brigada",
+      "totalHouses": "Total de casas en la {{wedge}}",
+      "kpi": {
+        "housesWorked": "Casas trabajadas",
+        "housesVisited": "Casas visitadas",
+        "containersRegistered": "Contenedores registrados",
+        "positiveContainers": "Contenedores positivos"
+      },
+      "points": "Puntos de {{team}}",
+      "houseStatus": {
+        "title": "Estado de las casas",
+        "green": "Casas verdes",
+        "yellow": "Casas amarillas",
+        "red": "Casas rojas"
+      },
+      "members": {
+        "title": "Brigadistas",
+        "rewardsHeader": "Premios · Medallas",
+        "workedHouses_one": "{{count}} casa trabajada",
+        "workedHouses_other": "{{count}} casas trabajadas",
+        "positives_one": "{{count}} positivo",
+        "positives_other": "{{count}} positivos",
+        "skins_zero": "Sin premios",
+        "skins_one": "{{count}} premio",
+        "skins_other": "{{count}} premios",
+        "stars_zero": "Sin medallas",
+        "stars_one": "{{count}} medalla",
+        "stars_other": "{{count}} medallas"
       }
     },
     "brigadistProfile": {
-      "pointsOf": "Puntos de",
       "roles": {
         "brigadista": "Brigadista",
         "facilitador": "Facilitador",
@@ -479,6 +505,16 @@
         "earned": "Conseguida",
         "missing": "Faltan {{count}}"
       }
+    },
+    "periods": {
+      "label": "Período",
+      "today": "Hoy",
+      "days_one": "{{count}} día",
+      "days_other": "{{count}} días",
+      "months_one": "{{count}} mes",
+      "months_other": "{{count}} meses",
+      "years_one": "{{count}} año",
+      "years_other": "{{count}} años"
     }
   }
 }
