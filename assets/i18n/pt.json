@@ -100,7 +100,8 @@
     },
     "data": {
       "views": {
-        "logros": "Conquistas"
+        "logros": "Conquistas",
+        "risk": "Risco"
       },
       "wedgeScope": "Dados da {{wedge}}",
       "kpi": {
@@ -119,6 +120,26 @@
         "containerTypesInspected": "Tipos de recipientes inspecionados",
         "containerTypesInspectedDesc": "Total de cada tipo de recipiente verificado",
         "tapSlice": "Toque em uma fatia"
+      },
+      "risk": {
+        "heading": "Grupo de casas da brigada",
+        "change": "Mudança de risco",
+        "changeDesc": "Distribuição das casas por estado no início do período e hoje",
+        "start": "Início do período",
+        "end": "Hoje",
+        "houses": {
+          "green": "Casa verde",
+          "yellow": "Casa amarela",
+          "red": "Casa vermelha"
+        },
+        "colors": {
+          "green": "Verde",
+          "yellow": "Amarelo",
+          "red": "Vermelho"
+        },
+        "transitions": "Casas que mudaram de estado",
+        "transitionsDesc": "Quantidade de casas segundo sua última mudança no período",
+        "noHouseBlock": "Você ainda não tem um grupo de casas atribuído."
       }
     },
     "drawer": {

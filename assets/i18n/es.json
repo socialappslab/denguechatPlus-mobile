@@ -101,7 +101,8 @@
     },
     "data": {
       "views": {
-        "logros": "Logros"
+        "logros": "Logros",
+        "risk": "Riesgo"
       },
       "wedgeScope": "Datos de la {{wedge}}",
       "kpi": {
@@ -120,6 +121,26 @@
         "containerTypesInspected": "Tipos de contenedores inspeccionados",
         "containerTypesInspectedDesc": "Total de cada tipo de contenedor revisado",
         "tapSlice": "Toca una porción"
+      },
+      "risk": {
+        "heading": "Grupo de Casas de la Brigada",
+        "change": "Cambio de riesgo",
+        "changeDesc": "Distribución de casas por estado al inicio del período y hoy",
+        "start": "Inicio del período",
+        "end": "Hoy",
+        "houses": {
+          "green": "Casa verde",
+          "yellow": "Casa amarilla",
+          "red": "Casa roja"
+        },
+        "colors": {
+          "green": "Verde",
+          "yellow": "Amarillo",
+          "red": "Rojo"
+        },
+        "transitions": "Casas que cambiaron de estado",
+        "transitionsDesc": "Cantidad de casas según su último cambio durante el período",
+        "noHouseBlock": "Todavía no tienes un grupo de casas asignado."
       }
     },
     "drawer": {

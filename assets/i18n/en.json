@@ -100,7 +100,8 @@
     },
     "data": {
       "views": {
-        "logros": "Achievements"
+        "logros": "Achievements",
+        "risk": "Risk"
       },
       "wedgeScope": "Data for {{wedge}}",
       "kpi": {
@@ -119,6 +120,26 @@
         "containerTypesInspected": "Container types inspected",
         "containerTypesInspectedDesc": "Total of each container type checked",
         "tapSlice": "Tap a slice"
+      },
+      "risk": {
+        "heading": "Brigade house group",
+        "change": "Risk change",
+        "changeDesc": "Houses by status at the start of the period and today",
+        "start": "Start of period",
+        "end": "Today",
+        "houses": {
+          "green": "Green house",
+          "yellow": "Yellow house",
+          "red": "Red house"
+        },
+        "colors": {
+          "green": "Green",
+          "yellow": "Yellow",
+          "red": "Red"
+        },
+        "transitions": "Houses that changed status",
+        "transitionsDesc": "Number of houses by their last change during the period",
+        "noHouseBlock": "You don't have a house group assigned yet."
       }
     },
     "drawer": {

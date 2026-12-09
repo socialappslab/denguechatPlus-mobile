@@ -8,6 +8,7 @@ import {
   LogrosView,
   WEDGE_STATS_QUERY_ROOT,
 } from "@/components/data/LogrosView";
+import { RISK_QUERY_ROOT, RiskView } from "@/components/data/RiskView";
 import { ScrollView, Text } from "@/components/themed";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { DATA_PERIODS, DEFAULT_DATA_PERIOD, Period } from "@/util/periods";
@@ -28,6 +29,14 @@ const VIEWS: DataView[] = [
     icon: "trophy",
     queryRoot: WEDGE_STATS_QUERY_ROOT,
     Component: LogrosView,
+    usesPeriod: true,
+  },
+  {
+    key: "risk",
+    labelKey: "data.views.risk",
+    icon: "chart-line",
+    queryRoot: RISK_QUERY_ROOT,
+    Component: RiskView,
     usesPeriod: true,
   },
 ];
