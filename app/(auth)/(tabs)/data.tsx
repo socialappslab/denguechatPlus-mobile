@@ -70,6 +70,8 @@ export default function Data() {
               <Pressable
                 key={option.key}
                 onPress={() => setView(option)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
                 className="flex-1 flex-row items-center justify-center rounded-[9px] py-2"
                 style={{
                   gap: 6,
@@ -98,6 +100,8 @@ export default function Data() {
               <Pressable
                 key={option.key}
                 onPress={() => setPeriod(option)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: option.key === period.key }}
                 className="flex-1 items-center rounded-full py-[7px]"
                 style={{
                   backgroundColor:

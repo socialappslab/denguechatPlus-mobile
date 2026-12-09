@@ -120,7 +120,8 @@
         "houseAccessStatusDesc": "Visit outcomes by access type",
         "containerTypesInspected": "Container types inspected",
         "containerTypesInspectedDesc": "Total of each container type checked",
-        "tapSlice": "Tap a slice"
+        "tapSlice": "Tap a slice",
+        "noData": "No data for this period."
       },
       "risk": {
         "heading": "Brigade house group",

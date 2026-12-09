@@ -39,6 +39,10 @@ const CONTAINER_COLORS = [
   "#EDC140",
   "#4F4F4F",
   "#BDBDBD",
+  "#E84C4C",
+  "#8D6E63",
+  "#00897B",
+  "#F48FB1",
 ];
 
 interface LocalizedItem {
@@ -48,7 +52,7 @@ interface LocalizedItem {
 }
 
 interface WedgeStats {
-  housesVisited: number;
+  housesWorked: number;
   positiveContainers: number;
   coveragePercentage: number;
   housesWithAedesPercentage: number;
@@ -118,19 +122,24 @@ export function LogrosView({ period }: { period: Period }) {
     };
   });
 
-  const containerBars = (stats.data?.containerTypesInspectedChart ?? []).map(
-    (item, index) => ({
-      label: localizedName(item),
-      color: CONTAINER_COLORS[index % CONTAINER_COLORS.length],
-      value: item.value,
-    }),
-  );
+  const containerItems = stats.data?.containerTypesInspectedChart ?? [];
+  // The API orders items by count, so color by name to keep each container
+  // type the same color across periods.
+  const containerNames = containerItems.map((item) => item.name_es).sort();
+  const containerBars = containerItems.map((item) => ({
+    label: localizedName(item),
+    color:
+      CONTAINER_COLORS[
+        containerNames.indexOf(item.name_es) % CONTAINER_COLORS.length
+      ],
+    value: item.value,
+  }));
 
   const kpis = [
     {
       titleKey: "data.kpi.housesWorked",
       descKey: "data.kpi.housesWorkedDesc",
-      value: stats.data?.housesVisited,
+      value: stats.data?.housesWorked,
     },
     {
       titleKey: "data.kpi.positiveContainers",
@@ -200,31 +209,37 @@ export function LogrosView({ period }: { period: Period }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="pb-3.5">
-          <View className="items-center py-5">
-            <PieChart
-              data={accessSlices}
-              donut
-              focusOnPress
-              radius={100}
-              innerRadius={60}
-              centerLabelComponent={() =>
-                selectedSlice ? (
-                  <View className="items-center justify-center">
-                    <Text className="text-2xl font-bold">
-                      {selectedSlice.percentage}%
+          {accessTotal === 0 ? (
+            <Text className="py-8 text-center text-sm text-neutral-500">
+              {t("data.charts.noData")}
+            </Text>
+          ) : (
+            <View className="items-center py-5">
+              <PieChart
+                data={accessSlices}
+                donut
+                focusOnPress
+                radius={100}
+                innerRadius={60}
+                centerLabelComponent={() =>
+                  selectedSlice ? (
+                    <View className="items-center justify-center">
+                      <Text className="text-2xl font-bold">
+                        {selectedSlice.percentage}%
+                      </Text>
+                      <Text className="text-sm text-neutral-500">
+                        ({selectedSlice.value})
+                      </Text>
+                    </View>
+                  ) : (
+                    <Text className="text-sm text-neutral-400">
+                      {t("data.charts.tapSlice")}
                     </Text>
-                    <Text className="text-sm text-neutral-500">
-                      ({selectedSlice.value})
-                    </Text>
-                  </View>
-                ) : (
-                  <Text className="text-sm text-neutral-400">
-                    {t("data.charts.tapSlice")}
-                  </Text>
-                )
-              }
-            />
-          </View>
+                  )
+                }
+              />
+            </View>
+          )}
           <Legend items={accessSlices} />
         </CardContent>
       </Card>

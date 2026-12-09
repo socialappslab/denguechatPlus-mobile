@@ -121,7 +121,8 @@
         "houseAccessStatusDesc": "Resultado de las visitas según tipo de acceso",
         "containerTypesInspected": "Tipos de contenedores inspeccionados",
         "containerTypesInspectedDesc": "Total de cada tipo de contenedor revisado",
-        "tapSlice": "Toca una porción"
+        "tapSlice": "Toca una porción",
+        "noData": "Sin datos para este período."
       },
       "risk": {
         "heading": "Grupo de Casas de la Brigada",

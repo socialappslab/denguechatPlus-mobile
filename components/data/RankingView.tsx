@@ -35,6 +35,8 @@ export function RankingView() {
   const { t } = useTranslation();
   const ranking = useTarikiRankingQuery();
   const rows = ranking.data ?? [];
+  // An all-zero ranking would just list brigades alphabetically under a podium.
+  const hasTarikiHouses = rows.some((row) => row.tarikiHouses > 0);
 
   return (
     <Card>
@@ -61,23 +63,24 @@ export function RankingView() {
           </View>
         </View>
 
-        {ranking.isSuccess && rows.length === 0 && (
+        {ranking.isSuccess && !hasTarikiHouses && (
           <Text className="py-6 text-center text-neutral-500">
             {t("data.ranking.empty")}
           </Text>
         )}
 
-        {rows.map((row, index) => (
-          <Fragment key={row.teamId}>
-            {/* The API appends the user's brigade after the top when it falls outside it. */}
-            {index === RANKING_LIMIT && (
-              <View className="items-center">
-                <Text className="text-neutral-400">···</Text>
-              </View>
-            )}
-            <RankingRow row={row} />
-          </Fragment>
-        ))}
+        {hasTarikiHouses &&
+          rows.map((row, index) => (
+            <Fragment key={row.teamId}>
+              {/* The API appends the user's brigade after the top when it falls outside it. */}
+              {index === RANKING_LIMIT && (
+                <View className="items-center">
+                  <Text className="text-neutral-400">···</Text>
+                </View>
+              )}
+              <RankingRow row={row} />
+            </Fragment>
+          ))}
       </CardContent>
     </Card>
   );
@@ -133,9 +136,11 @@ function RankingRow({ row }: { row: TarikiRankingRow }) {
             {[row.sectorName, row.wedgeName].filter(Boolean).join(" · ")}
           </Text>
           {row.houseBlockNames.length > 0 && (
-            <View className="rounded bg-neutral-100 px-1.5">
-              <Text className="text-[10.5px]">
-                {row.houseBlockNames.join(", ")}
+            <View className="shrink rounded bg-neutral-100 px-1.5">
+              <Text className="text-[10.5px]" numberOfLines={1}>
+                {row.houseBlockNames
+                  .map((name) => name.replace(/\s+/g, " ").trim())
+                  .join(", ")}
               </Text>
             </View>
           )}

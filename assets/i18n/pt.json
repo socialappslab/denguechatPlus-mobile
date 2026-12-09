@@ -120,7 +120,8 @@
         "houseAccessStatusDesc": "Resultado das visitas por tipo de acesso",
         "containerTypesInspected": "Tipos de recipientes inspecionados",
         "containerTypesInspectedDesc": "Total de cada tipo de recipiente verificado",
-        "tapSlice": "Toque em uma fatia"
+        "tapSlice": "Toque em uma fatia",
+        "noData": "Sem dados para este período."
       },
       "risk": {
         "heading": "Grupo de casas da brigada",
