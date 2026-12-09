@@ -10,7 +10,6 @@ import { TarikiRankingRow } from "@/types";
 
 const RANKING_LIMIT = 10;
 
-// Face, ring and ink of the position badge for the podium, then everyone else.
 const PODIUM = [
   { face: "#FFE27A", ring: "#C08405", ink: "#7A5300" },
   { face: "#E3E8EE", ring: "#7D8793", ink: "#3F4954" },

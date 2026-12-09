@@ -2,7 +2,7 @@ import { View } from "react-native";
 
 import { Text } from "@/components/themed";
 
-export interface LegendItem {
+interface LegendItem {
   color: string;
   label: string;
 }

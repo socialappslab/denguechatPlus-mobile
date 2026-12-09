@@ -3,12 +3,11 @@ import { BarChart } from "react-native-gifted-charts";
 
 import { fontFamily } from "@/constants/Styles";
 
-export interface ValueBar {
+interface ValueBar {
   value: number;
   color: string;
 }
 
-// Vertical bars with their value on top, as the Logros and Riesgo cards draw them.
 export function ValueBarChart({ bars }: { bars: ValueBar[] }) {
   // NOTE: add 10% padding to max value to leave room for top labels
   const maxValue = Math.max(...bars.map((bar) => bar.value), 1) * 1.1;

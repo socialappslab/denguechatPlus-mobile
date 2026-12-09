@@ -1,4 +1,5 @@
 import { useStore } from "@/hooks/useStore";
+import { Team } from "@/schema";
 import { HouseBlockType } from "@/types";
 
 export interface MyBrigade {
@@ -19,23 +20,25 @@ function isHouseBlockType(value: unknown): value is HouseBlockType {
 export function useMyBrigade(): MyBrigade | null {
   const profile = useStore((state) => state.userProfile?.userProfile);
   const team = profile?.team;
-  if (typeof team !== "object" || !("wedge_id" in team)) return null;
+  // `users/me` sends null rather than omitting a missing team or house block.
+  if (!team || typeof team !== "object") return null;
+  const details: Partial<Team> = team;
 
   const houseBlock = profile?.houseBlock;
   const houseBlockType =
-    typeof houseBlock === "object" && "type" in houseBlock
+    houseBlock && typeof houseBlock === "object" && "type" in houseBlock
       ? houseBlock.type
       : undefined;
 
   return {
     teamId: team.id,
     teamName: team.name,
-    sectorId: team.sector_id,
-    sectorName: team.sector_name,
-    wedgeId: team.wedge_id,
-    wedgeName: team.wedge_name,
+    sectorId: details.sector_id,
+    sectorName: details.sector_name,
+    wedgeId: details.wedge_id,
+    wedgeName: details.wedge_name,
     houseBlock:
-      typeof houseBlock === "object"
+      houseBlock && typeof houseBlock === "object"
         ? {
             id: houseBlock.id,
             name: houseBlock.name,

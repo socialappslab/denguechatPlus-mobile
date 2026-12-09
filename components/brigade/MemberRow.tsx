@@ -7,7 +7,7 @@ import { UserAvatar } from "@/components/segments/UserAvatar";
 import { Text } from "@/components/themed";
 import { MemberRewardTrack, RewardMetric, TeamResponse } from "@/types";
 
-export type TeamMember = TeamResponse["data"]["attributes"]["members"][number];
+type TeamMember = TeamResponse["data"]["attributes"]["members"][number];
 
 const TRACKS: { metric: RewardMetric; labelKey: string }[] = [
   { metric: "worked_houses", labelKey: "brigade.members.skins" },
