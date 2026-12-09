@@ -101,7 +101,8 @@
     "data": {
       "views": {
         "logros": "Achievements",
-        "risk": "Risk"
+        "risk": "Risk",
+        "ranking": "Ranking"
       },
       "wedgeScope": "Data for {{wedge}}",
       "kpi": {
@@ -140,6 +141,15 @@
         "transitions": "Houses that changed status",
         "transitionsDesc": "Number of houses by their last change during the period",
         "noHouseBlock": "You don't have a house group assigned yet."
+      },
+      "ranking": {
+        "title": "Brigades with the most Tariki Houses",
+        "today": "Today",
+        "definitionTerm": "Tariki House:",
+        "definition": "4 visits in 2 months, with no positive or potential containers.",
+        "mine": "Your brigade",
+        "tarikiHouses": "Tariki Houses",
+        "empty": "No brigades with Tariki Houses yet."
       }
     },
     "drawer": {

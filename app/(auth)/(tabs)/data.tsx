@@ -8,6 +8,7 @@ import {
   LogrosView,
   WEDGE_STATS_QUERY_ROOT,
 } from "@/components/data/LogrosView";
+import { RANKING_QUERY_ROOT, RankingView } from "@/components/data/RankingView";
 import { RISK_QUERY_ROOT, RiskView } from "@/components/data/RiskView";
 import { ScrollView, Text } from "@/components/themed";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
@@ -38,6 +39,14 @@ const VIEWS: DataView[] = [
     queryRoot: RISK_QUERY_ROOT,
     Component: RiskView,
     usesPeriod: true,
+  },
+  {
+    key: "ranking",
+    labelKey: "data.views.ranking",
+    icon: "podium",
+    queryRoot: RANKING_QUERY_ROOT,
+    Component: RankingView,
+    usesPeriod: false,
   },
 ];
 

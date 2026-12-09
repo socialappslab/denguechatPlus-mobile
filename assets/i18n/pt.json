@@ -101,7 +101,8 @@
     "data": {
       "views": {
         "logros": "Conquistas",
-        "risk": "Risco"
+        "risk": "Risco",
+        "ranking": "Ranking"
       },
       "wedgeScope": "Dados da {{wedge}}",
       "kpi": {
@@ -140,6 +141,15 @@
         "transitions": "Casas que mudaram de estado",
         "transitionsDesc": "Quantidade de casas segundo sua última mudança no período",
         "noHouseBlock": "Você ainda não tem um grupo de casas atribuído."
+      },
+      "ranking": {
+        "title": "Brigadas com mais Casas Tariki",
+        "today": "Hoje",
+        "definitionTerm": "Casa Tariki:",
+        "definition": "4 visitas em 2 meses, sem recipientes positivos ou potenciais.",
+        "mine": "Sua brigada",
+        "tarikiHouses": "Casas Tariki",
+        "empty": "Ainda não há brigadas com Casas Tariki."
       }
     },
     "drawer": {
