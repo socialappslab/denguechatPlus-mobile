@@ -46,16 +46,16 @@ const KPIS: {
   color: string;
 }[] = [
   {
-    field: "housesWorked",
-    labelKey: "brigade.kpi.housesWorked",
-    icon: "home-outline",
-    color: "#067507",
-  },
-  {
     field: "housesVisited",
     labelKey: "brigade.kpi.housesVisited",
     icon: "clipboard-check-outline",
     color: "#2F7CC4",
+  },
+  {
+    field: "housesWorked",
+    labelKey: "brigade.kpi.housesWorked",
+    icon: "home-outline",
+    color: "#067507",
   },
   {
     field: "containersRegistered",
