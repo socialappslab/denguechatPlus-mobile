@@ -95,41 +95,62 @@
       "homes": "Homes",
       "myBrigade": "My Brigade",
       "visit": "Visits",
-      "data": "Data",
+      "data": "Achievements",
       "profile": "Profile"
     },
     "data": {
-      "presets": {
-        "today": "Today",
-        "last30Days": "30 days",
-        "last6Months": "6 months"
+      "views": {
+        "logros": "Achievements",
+        "risk": "Risk",
+        "ranking": "Ranking"
       },
+      "wedgeScope": "Data for {{wedge}}",
       "kpi": {
-        "housesVisited": "Houses visited",
-        "housesVisitedDesc": "Total houses visited in the period",
+        "housesWorked": "Houses worked",
+        "housesWorkedDesc": "Total houses worked in the period",
         "positiveContainers": "Positive containers",
-        "positiveContainersDesc": "Containers found with mosquito larvae",
-        "coverage": "House Access (Coverage)",
+        "positiveContainersDesc": "Containers with mosquito larvae",
+        "coverage": "House access (coverage)",
         "coverageDesc": "Percentage of assigned houses visited",
-        "housesWithAedes": "Houses with Aedes",
-        "housesWithAedesDesc": "Percentage of accessible houses where Aedes was found"
+        "housesWithAedes": "Houses with Aedes breeding sites",
+        "housesWithAedesDesc": "Percentage of accessible houses with Aedes breeding sites (total)"
       },
       "charts": {
-        "houseAccessStatus": "House Access Status",
-        "houseAccessStatusDesc": "Breakdown of visit outcomes by access type",
-        "containerTypesWithMostPositives": "Positive Containers with Aedes",
-        "containerTypesWithMostPositivesDesc": "Distribution of containers where Aedes was found",
-        "containerTypesInspected": "Container Types Inspected",
-        "containerTypesInspectedDesc": "Total count of each container type checked",
-        "riskChangeInCity": "Risk Change Chart in the City",
-        "riskChangeInCityDesc": "Risk level distribution over time",
-        "houseColorDistribution": "House Color Distribution",
-        "tapSlice": "Tap a slice"
+        "houseAccessStatus": "House access status",
+        "houseAccessStatusDesc": "Visit outcomes by access type",
+        "containerTypesInspected": "Container types inspected",
+        "containerTypesInspectedDesc": "Total of each container type checked",
+        "tapSlice": "Tap a slice",
+        "noData": "No data for this period."
       },
-      "legends": {
-        "green": "Green: Well-sealed or no containers",
-        "yellow": "Yellow: Unprotected containers",
-        "red": "Red: Positive containers"
+      "risk": {
+        "heading": "Brigade house group",
+        "change": "Risk change",
+        "changeDesc": "Houses by status at the start of the period and today",
+        "start": "Start of period",
+        "end": "Today",
+        "houses": {
+          "green": "Green house",
+          "yellow": "Yellow house",
+          "red": "Red house"
+        },
+        "colors": {
+          "green": "Green",
+          "yellow": "Yellow",
+          "red": "Red"
+        },
+        "transitions": "Houses that changed status",
+        "transitionsDesc": "Number of houses by their last change during the period",
+        "noHouseBlock": "You don't have a house group assigned yet."
+      },
+      "ranking": {
+        "title": "Brigades with the most Tariki Houses",
+        "today": "Today",
+        "definitionTerm": "Tariki House:",
+        "definition": "4 visits in 2 months, with no positive or potential containers.",
+        "mine": "Your brigade",
+        "tarikiHouses": "Tariki Houses",
+        "empty": "No brigades with Tariki Houses yet."
       }
     },
     "drawer": {
@@ -373,13 +394,11 @@
         "yellow": "Yellow Sites",
         "red": "Red Sites"
       },
-      "teamLeader": "Facilitator",
       "facilitador": "Facilitator",
       "cards": {
         "numberVisits": "Number of visits",
         "numberSites": "Number of sites",
-        "numberThisWeek": "this week",
-        "participants": "Brigade participants"
+        "numberThisWeek": "this week"
       },
       "joinBrigade": {
         "messages": {
@@ -388,10 +407,38 @@
           "profile": "To see more information, you need to join a brigade. Talk to a facilitator to join one."
         },
         "action": "Join a brigade"
+      },
+      "heading": "My brigade",
+      "totalHouses": "Total houses in {{wedge}}",
+      "kpi": {
+        "housesWorked": "Houses worked",
+        "housesVisited": "Houses visited",
+        "containersRegistered": "Containers registered",
+        "positiveContainers": "Positive containers"
+      },
+      "points": "{{team}} points",
+      "houseStatus": {
+        "title": "House status",
+        "green": "Green houses",
+        "yellow": "Yellow houses",
+        "red": "Red houses"
+      },
+      "members": {
+        "title": "Brigade members",
+        "rewardsHeader": "Awards · Medals",
+        "workedHouses_one": "{{count}} house worked",
+        "workedHouses_other": "{{count}} houses worked",
+        "positives_one": "{{count}} positive",
+        "positives_other": "{{count}} positives",
+        "skins_zero": "No awards",
+        "skins_one": "{{count}} award",
+        "skins_other": "{{count}} awards",
+        "stars_zero": "No medals",
+        "stars_one": "{{count}} medal",
+        "stars_other": "{{count}} medals"
       }
     },
     "brigadistProfile": {
-      "pointsOf": "Points of",
       "roles": {
         "brigadista": "Brigade member",
         "facilitador": "Facilitator",
@@ -477,6 +524,16 @@
         "earned": "Earned",
         "missing": "{{count}} to go"
       }
+    },
+    "periods": {
+      "label": "Period",
+      "today": "Today",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "years_one": "{{count}} year",
+      "years_other": "{{count}} years"
     }
   }
 }

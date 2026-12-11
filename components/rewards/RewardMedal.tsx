@@ -13,8 +13,15 @@ const LOCKED = {
 
 const faceBorders: Record<number, number> = { 30: 1.5, 64: 2, 76: 2 };
 
+// Only what the medal draws, so earned-level payloads without the full catalog fields fit.
+export type MedalLevel = Pick<
+  RewardLevel,
+  "ringGradient" | "colorSecondary" | "colorBackground" | "imageUrl"
+> &
+  Partial<Pick<RewardLevel, "lockedImageUrl">>;
+
 interface RewardMedalProps {
-  level: RewardLevel;
+  level: MedalLevel;
   size: number;
   faceColor?: string;
   locked?: boolean;

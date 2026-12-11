@@ -1,281 +1,319 @@
-import { useMemo } from "react";
+import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons/static";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ComponentProps, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { View as RNView } from "react-native";
+import { RefreshControl } from "react-native-gesture-handler";
 
+import { BrigadeHeading } from "@/components/brigade/BrigadeHeading";
+import { MemberRow } from "@/components/brigade/MemberRow";
+import { PeriodSelect } from "@/components/brigade/PeriodSelect";
+import { MedalLevel } from "@/components/rewards/RewardMedal";
 import { CheckTeam } from "@/components/segments/CheckTeam";
 import {
   Loading,
   ProgressBar,
   ScrollView,
-  SimpleChip,
   Text,
   View,
 } from "@/components/themed";
-import Colors from "@/constants/Colors";
-import { isFacilitatorOrAbove, Team } from "@/schema";
-import { AccumulatedPoints, ReportData } from "@/types";
-import { calculatePercentage } from "@/util";
-import { UserAvatar } from "@/components/segments/UserAvatar";
-import { RefreshControl } from "react-native-gesture-handler";
-import { useQuery } from "@tanstack/react-query";
 import { axios } from "@/config/axios";
+import { MyBrigade, useMyBrigade } from "@/hooks/useMyBrigade";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
-import { useHouseBlockLabel } from "@/hooks/useHouseBlockLabel";
 import { useStore } from "@/hooks/useStore";
+import {
+  AccumulatedPoints,
+  JsonApiResource,
+  ReportData,
+  RewardMetric,
+  TeamResponse,
+  TeamStats,
+} from "@/types";
+import { calculatePercentage } from "@/util";
+import {
+  BRIGADE_PERIODS,
+  DateRange,
+  DEFAULT_BRIGADE_PERIOD,
+} from "@/util/periods";
 
-function useReportQuery({
-  teamId = null,
-  wedgeId = null,
-  sectorId = null,
-}: {
-  teamId: number | null;
-  wedgeId: number | null;
-  sectorId: number | null;
-}) {
+type IconName = ComponentProps<typeof MaterialDesignIcons>["name"];
+
+const KPIS: {
+  field: Exclude<keyof TeamStats, "wedgeTotalHouses">;
+  labelKey: string;
+  icon: IconName;
+  color: string;
+}[] = [
+  {
+    field: "housesVisited",
+    labelKey: "brigade.kpi.housesVisited",
+    icon: "clipboard-check-outline",
+    color: "#2F7CC4",
+  },
+  {
+    field: "housesWorked",
+    labelKey: "brigade.kpi.housesWorked",
+    icon: "home-outline",
+    color: "#067507",
+  },
+  {
+    field: "containersRegistered",
+    labelKey: "brigade.kpi.containersRegistered",
+    icon: "archive-outline",
+    color: "#79716B",
+  },
+  {
+    field: "positiveContainers",
+    labelKey: "brigade.kpi.positiveContainers",
+    icon: "bug-outline",
+    color: "#D45A12",
+  },
+];
+
+function useHouseStatusQuery(brigade: MyBrigade) {
   const params = {
     sort: "name",
     order: "asc",
     filter: {
-      team_id: teamId,
-      wedge_id: wedgeId,
-      sector_id: sectorId,
+      team_id: brigade.teamId,
+      wedge_id: brigade.wedgeId,
+      sector_id: brigade.sectorId,
     },
   };
 
   return useQuery({
-    enabled: !!teamId && !!wedgeId && !!sectorId,
+    enabled: !!brigade.wedgeId && !!brigade.sectorId,
     queryKey: ["houseStatus", params],
-    queryFn: async () => {
-      // TODO: annotate response
-      return (await axios.get(`/reports/house_status`, { params }))
-        .data as ReportData;
-    },
+    queryFn: async () =>
+      (await axios.get<ReportData>(`/reports/house_status`, { params })).data,
   });
 }
 
-function useBrigadePointsQuery(teamId: number | null) {
+function useBrigadePointsQuery(teamId: number, range: DateRange) {
   const params = {
-    filter: { team_id: teamId },
+    filter: { team_id: teamId, from_date: range.from, to_date: range.to },
   };
 
   return useQuery({
-    enabled: !!teamId,
-    queryKey: ["brigadePoints", teamId!],
-    queryFn: async () => {
-      return (await axios.get(`/points/accumulated_points`, { params }))
-        .data as AccumulatedPoints;
-    },
+    queryKey: ["brigadePoints", teamId, range],
+    queryFn: async () =>
+      (
+        await axios.get<AccumulatedPoints>(`/points/accumulated_points`, {
+          params,
+        })
+      ).data,
   });
 }
 
-function useTeamQuery(teamId: number | null) {
+function useTeamQuery(teamId: number, language: string) {
   return useQuery({
-    enabled: !!teamId,
-    queryKey: ["teams", teamId!],
-    queryFn: async () => {
-      // TODO: annotate response
-      return (await axios.get(`/teams/${teamId}`)).data.data.attributes as Team;
-    },
+    queryKey: ["teams", teamId, language],
+    queryFn: async () =>
+      (
+        await axios.get<TeamResponse>(`/teams/${teamId}`, {
+          params: { language },
+        })
+      ).data.data.attributes,
   });
 }
 
-export default function Profile() {
-  const { t } = useTranslation();
-  const userProfile = useStore((state) => state.userProfile);
+function useTeamStatsQuery(teamId: number, range: DateRange) {
+  return useQuery({
+    queryKey: ["teams", teamId, "stats", range],
+    queryFn: async () =>
+      (
+        await axios.get<JsonApiResource<TeamStats>>(`/teams/${teamId}/stats`, {
+          params: range,
+        })
+      ).data.data.attributes,
+  });
+}
+
+export default function Brigade() {
+  const queryClient = useQueryClient();
   const fetchUserProfile = useStore((state) => state.fetchUserProfile);
-
-  const houseBlockLabel = useHouseBlockLabel(
-    // @ts-expect-error type of userProfile is wrong
-    userProfile?.userProfile?.houseBlock?.type,
-  );
-
-  // @ts-expect-error
-  const teamId = userProfile?.userProfile?.team?.id;
-  // @ts-expect-error
-  const wedgeId = userProfile?.userProfile?.team?.wedge_id;
-  // @ts-expect-error
-  const sectorId = userProfile?.userProfile?.team?.sector_id;
-
-  const team = useTeamQuery(teamId ?? null);
-  const report = useReportQuery({ teamId, wedgeId, sectorId });
-
-  const brigadePoints = useBrigadePointsQuery(teamId ?? null);
-  useRefreshOnFocus(brigadePoints.refetch);
+  const brigade = useMyBrigade();
 
   const pullToRefresh = usePullToRefresh(async () => {
     // The brigade can change from the web, and offline we keep the cached one.
     await fetchUserProfile().catch(() => {});
-    if (teamId && wedgeId && sectorId) await report.refetch();
-    if (userProfile) await team.refetch();
-    if (teamId) await brigadePoints.refetch();
+    if (!brigade) return;
+    await Promise.all(
+      [
+        ["teams", brigade.teamId],
+        ["brigadePoints", brigade.teamId],
+        ["houseStatus"],
+      ].map((queryKey) =>
+        queryClient.refetchQueries({ queryKey, type: "active" }),
+      ),
+    );
   });
 
-  // NOTE: maybe we can generalize this in the future, we have the same thing at `(tabs)/visits.tsx`
-  const colorPercentages = useMemo(() => {
-    if (!report.data) return [0, 0, 0];
-
-    const { redQuantity, orangeQuantity, greenQuantity } = report.data;
-
-    const total = redQuantity + orangeQuantity + greenQuantity;
-
-    const red = Math.floor(calculatePercentage(redQuantity, total));
-    const orange = Math.floor(calculatePercentage(orangeQuantity, total));
-    const green = Math.floor(calculatePercentage(greenQuantity, total));
-
-    return [green, orange, red];
-  }, [report]);
-
   return (
-    <ScrollView
-      refreshControl={
-        <RefreshControl {...pullToRefresh} />
-      }
-    >
+    <ScrollView refreshControl={<RefreshControl {...pullToRefresh} />}>
       <CheckTeam view="profile">
-        <View className="flex flex-1">
-          {team.isLoading && brigadePoints.isLoading && (
-            <View className="flex flex-1 items-center justify-center">
-              <Loading />
-            </View>
-          )}
-          {!team.isLoading && !brigadePoints.isLoading && (
-            <View className="p-5">
-              <View className="mb-2">
-                <Text className="text-xl font-bold mb-2">
-                  {team.data?.name}
-                </Text>
-                <Text className="font-normal mb-2">
-                  {team.data?.sector?.name} - {team.data?.wedge?.name}
-                </Text>
-                {/* @ts-expect-error */}
-                {userProfile?.userProfile?.houseBlock?.name && (
-                  <Text className="font-normal mb-4">
-                    {houseBlockLabel}: {/* @ts-expect-error */}
-                    {userProfile.userProfile.houseBlock.name}
-                  </Text>
-                )}
-              </View>
-
-              <View className="p-4 mb-4 border border-neutral-200 rounded-lg">
-                <Text className="text-neutral-600 mb-2">
-                  {t("brigade.cards.numberVisits")}
-                </Text>
-                <View className="flex-row items-center justify-between">
-                  <Text className="text-3xl font-semibold">
-                    {report.data?.visitQuantity ?? 0}
-                  </Text>
-                  {!!report.data?.visitVariationPercentage && (
-                    <SimpleChip
-                      border="1"
-                      padding="small"
-                      textColor="neutral-500"
-                      borderColor="neutral-500"
-                      iconMaterial={
-                        report.data?.visitVariationPercentage > 0
-                          ? "arrow-up"
-                          : "arrow-down"
-                      }
-                      iconColor={Colors.light.neutral}
-                      label={`${report.data?.visitVariationPercentage}% ${t("brigade.cards.numberThisWeek")}`}
-                    />
-                  )}
-                </View>
-              </View>
-
-              <View className="p-4 mb-4 border border-neutral-200 rounded-lg">
-                <Text className="text-neutral-600 mb-2">
-                  {t("brigadistProfile.pointsOf")}{" "}
-                  {brigadePoints.data?.data?.attributes.name}
-                </Text>
-
-                <Text className="text-3xl font-semibold">
-                  {brigadePoints.data?.data?.attributes.totalPoints ?? 0}
-                </Text>
-              </View>
-
-              <View className="p-4 mb-4 border border-neutral-200 rounded-lg">
-                <Text className="text-neutral-600 mb-2">
-                  {t("brigade.cards.numberSites")}
-                </Text>
-                <View className="flex-row items-center justify-between">
-                  <Text className="text-3xl font-semibold">
-                    {report.data?.houseQuantity ?? 0}
-                  </Text>
-
-                  {!!report.data?.siteVariationPercentage && (
-                    <SimpleChip
-                      border="1"
-                      padding="small"
-                      textColor="neutral-500"
-                      borderColor="neutral-500"
-                      iconMaterial={
-                        report.data?.siteVariationPercentage > 0
-                          ? "arrow-up"
-                          : "arrow-down"
-                      }
-                      iconColor={Colors.light.neutral}
-                      label={`${report.data?.siteVariationPercentage}% ${t("brigade.cards.numberThisWeek")}`}
-                    />
-                  )}
-                </View>
-
-                <View className="flex flex-col mt-6">
-                  <ProgressBar
-                    label={t("brigade.sites.green")}
-                    progress={colorPercentages[0]}
-                    colorClassName="bg-verde-600"
-                  />
-                  <ProgressBar
-                    label={t("brigade.sites.yellow")}
-                    progress={colorPercentages[1]}
-                    colorClassName="bg-yellow-400"
-                  />
-                  <ProgressBar
-                    label={t("brigade.sites.red")}
-                    progress={colorPercentages[2]}
-                    colorClassName="bg-red-600"
-                  />
-                </View>
-              </View>
-
-              <View className="rounded-lg border border-neutral-200">
-                <View className="bg-neutral-100 border-b border-neutral-200 rounded-t-lg px-4 py-4">
-                  <Text className="text-neutral-600 font-medium">
-                    {t("brigade.cards.participants")}
-                  </Text>
-                </View>
-
-                {team.data?.members?.map((member, index) => (
-                  <View
-                    key={member.id}
-                    className={`flex-row items-center p-4 border-neutral-200 ${index === team.data?.members?.length - 1 ? "border-b-0 rounded-b-xl" : "border-b"}`}
-                  >
-                    <View className="mr-3">
-                      <UserAvatar
-                        uri={member.avatarUrl}
-                        name={member.fullName}
-                      />
-                    </View>
-                    <View className="flex-1">
-                      <Text>{member.fullName}</Text>
-                    </View>
-                    {isFacilitatorOrAbove(member.rol) && (
-                      <SimpleChip
-                        padding="small"
-                        textColor="blue-500"
-                        border="1"
-                        borderColor="blue-400"
-                        backgroundColor="blue-50"
-                        label={`${t("brigade.teamLeader")}`}
-                      />
-                    )}
-                  </View>
-                ))}
-              </View>
-            </View>
-          )}
-        </View>
+        {brigade && <BrigadeOverview brigade={brigade} />}
       </CheckTeam>
     </ScrollView>
+  );
+}
+
+function BrigadeOverview({ brigade }: { brigade: MyBrigade }) {
+  const { t, i18n } = useTranslation();
+  const userProfile = useStore((state) => state.userProfile);
+  const [period, setPeriod] = useState(DEFAULT_BRIGADE_PERIOD);
+  const range = period.range();
+
+  const team = useTeamQuery(brigade.teamId, i18n.language);
+  const stats = useTeamStatsQuery(brigade.teamId, range);
+  const points = useBrigadePointsQuery(brigade.teamId, range);
+  const houseStatus = useHouseStatusQuery(brigade);
+  useRefreshOnFocus(team.refetch);
+  useRefreshOnFocus(stats.refetch);
+  useRefreshOnFocus(points.refetch);
+  useRefreshOnFocus(houseStatus.refetch);
+
+  const houseColors = (() => {
+    if (!houseStatus.data) return { green: 0, yellow: 0, red: 0 };
+
+    const { redQuantity, orangeQuantity, greenQuantity } = houseStatus.data;
+    const total = redQuantity + orangeQuantity + greenQuantity;
+
+    return {
+      green: Math.floor(calculatePercentage(greenQuantity, total)),
+      yellow: Math.floor(calculatePercentage(orangeQuantity, total)),
+      red: Math.floor(calculatePercentage(redQuantity, total)),
+    };
+  })();
+
+  const lockedLevels: Partial<Record<RewardMetric, MedalLevel>> = {};
+  for (const track of userProfile?.rewards ?? []) {
+    const [first] = [...track.levels].sort((a, b) => a.threshold - b.threshold);
+    if (first) lockedLevels[track.metric] = first;
+  }
+
+  const members = [...(team.data?.members ?? [])].sort(
+    (a, b) => b.workedHouses - a.workedHouses,
+  );
+
+  if (team.isLoading) {
+    return (
+      <View className="flex flex-1 items-center justify-center">
+        <Loading />
+      </View>
+    );
+  }
+
+  return (
+    <View className="px-5 pt-2 pb-6" style={{ gap: 16 }}>
+      <BrigadeHeading
+        caption={t("brigade.heading")}
+        title={brigade.teamName}
+        titleSuffix={brigade.wedgeName}
+        subtitle={brigade.sectorName}
+      />
+
+      <View
+        className="flex-row items-center rounded-xl border border-neutral-200 p-4"
+        style={{ gap: 14 }}
+      >
+        <RNView className="h-11 w-11 items-center justify-center rounded-xl bg-verde-100">
+          <MaterialDesignIcons name="home-city" size={24} color="#067507" />
+        </RNView>
+        <RNView className="flex-1">
+          <Text className="text-[13px] text-neutral-600">
+            {t("brigade.totalHouses", { wedge: brigade.wedgeName })}
+          </Text>
+          <Text className="mt-0.5 text-[27px] font-semibold">
+            {stats.data?.wedgeTotalHouses ?? 0}
+          </Text>
+        </RNView>
+      </View>
+
+      <PeriodSelect
+        periods={BRIGADE_PERIODS}
+        value={period}
+        onChange={setPeriod}
+      />
+
+      <RNView className="flex-row flex-wrap" style={{ gap: 12 }}>
+        {KPIS.map((kpi) => (
+          <View
+            key={kpi.field}
+            className="justify-between rounded-xl border border-neutral-200 p-3.5"
+            style={{ flexBasis: "47%", flexGrow: 1, gap: 10 }}
+          >
+            <RNView className="flex-row items-center" style={{ gap: 6 }}>
+              <MaterialDesignIcons
+                name={kpi.icon}
+                size={18}
+                color={kpi.color}
+              />
+              <Text className="flex-1 text-xs text-neutral-600">
+                {t(kpi.labelKey)}
+              </Text>
+            </RNView>
+            <Text className="text-[26px] font-semibold">
+              {stats.data?.[kpi.field] ?? 0}
+            </Text>
+          </View>
+        ))}
+      </RNView>
+
+      <View className="rounded-xl border border-neutral-200 p-4">
+        <Text className="text-[13px] text-neutral-600">
+          {t("brigade.points", { team: brigade.teamName })}
+        </Text>
+        <Text className="mt-1.5 text-[27px] font-semibold">
+          {(points.data?.data?.attributes.totalPoints ?? 0).toLocaleString(
+            i18n.language,
+          )}
+        </Text>
+      </View>
+
+      <View className="rounded-xl border border-neutral-200 p-4">
+        <RNView className="mb-3.5 flex-row items-center justify-between">
+          <Text className="text-[15px] font-bold">
+            {t("brigade.houseStatus.title")}
+          </Text>
+          <Text className="text-xs text-neutral-600">{brigade.wedgeName}</Text>
+        </RNView>
+        <ProgressBar
+          label={t("brigade.houseStatus.green")}
+          progress={houseColors.green}
+          colorClassName="bg-verde-600"
+        />
+        <ProgressBar
+          label={t("brigade.houseStatus.yellow")}
+          progress={houseColors.yellow}
+          colorClassName="bg-yellow-400"
+        />
+        <ProgressBar
+          label={t("brigade.houseStatus.red")}
+          progress={houseColors.red}
+          colorClassName="bg-red-600"
+        />
+      </View>
+
+      <View className="overflow-hidden rounded-xl border border-neutral-200">
+        <RNView className="flex-row items-center justify-between bg-neutral-100 px-4 py-3.5">
+          <Text className="text-[13px] font-semibold">
+            {t("brigade.members.title")}
+          </Text>
+          <Text className="text-[11px] text-neutral-500">
+            {t("brigade.members.rewardsHeader")}
+          </Text>
+        </RNView>
+        {members.map((member) => (
+          <MemberRow
+            key={member.id}
+            member={member}
+            highlighted={member.userAccountId === userProfile?.id}
+            lockedLevels={lockedLevels}
+          />
+        ))}
+      </View>
+    </View>
   );
 }
