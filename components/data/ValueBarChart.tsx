@@ -60,6 +60,7 @@ export function ValueBarChart({ bars }: { bars: ValueBar[] }) {
           disableScroll
           showValuesAsTopLabel
           {...axisScale(top)}
+          formatYLabel={(label) => String(Math.round(Number(label)))}
           height={150}
           rulesColor="#E7E5E4"
           xAxisColor="#1C1917"

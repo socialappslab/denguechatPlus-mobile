@@ -2,7 +2,8 @@ import MaterialDesignIcons from "@react-native-vector-icons/material-design-icon
 import { useQueryClient } from "@tanstack/react-query";
 import { ComponentProps, ComponentType, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, RefreshControl, View } from "react-native";
+import { RefreshControl, View } from "react-native";
+import invariant from "tiny-invariant";
 
 import {
   LogrosView,
@@ -10,7 +11,8 @@ import {
 } from "@/components/data/LogrosView";
 import { RANKING_QUERY_ROOT, RankingView } from "@/components/data/RankingView";
 import { RISK_QUERY_ROOT, RiskView } from "@/components/data/RiskView";
-import { ScrollView, Text } from "@/components/themed";
+import { ScrollView } from "@/components/themed";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { DATA_PERIODS, DEFAULT_DATA_PERIOD, Period } from "@/util/periods";
 
@@ -50,6 +52,12 @@ const VIEWS: DataView[] = [
   },
 ];
 
+function findByKey<T extends { key: string }>(items: T[], key: string): T {
+  const item = items.find((candidate) => candidate.key === key);
+  invariant(item, `Unknown option ${key}`);
+  return item;
+}
+
 export default function Data() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -63,55 +71,25 @@ export default function Data() {
   return (
     <ScrollView refreshControl={<RefreshControl {...pullToRefresh} />}>
       <View className="px-5 pt-1 pb-6" style={{ gap: 16 }}>
-        <View className="flex-row rounded-xl border border-neutral-200 bg-neutral-100 p-1">
-          {VIEWS.map((option) => {
-            const active = option.key === view.key;
-            return (
-              <Pressable
-                key={option.key}
-                onPress={() => setView(option)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: active }}
-                className="flex-1 flex-row items-center justify-center rounded-[9px] py-2"
-                style={{
-                  gap: 6,
-                  backgroundColor: active ? "#067507" : undefined,
-                }}
-              >
-                <MaterialDesignIcons
-                  name={option.icon}
-                  size={17}
-                  color={active ? "#FFFFFF" : "#1C1917"}
-                />
-                <Text
-                  className="text-[13px] font-semibold"
-                  style={{ color: active ? "#FFFFFF" : "#1C1917" }}
-                >
-                  {t(option.labelKey)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        <SegmentedControl
+          options={VIEWS.map((option) => ({
+            key: option.key,
+            label: t(option.labelKey),
+            icon: option.icon,
+          }))}
+          selected={view.key}
+          onSelect={(key) => setView(findByKey(VIEWS, key))}
+        />
 
         {view.usesPeriod && (
-          <View className="flex-row rounded-full bg-neutral-200 p-[3px]">
-            {DATA_PERIODS.map((option) => (
-              <Pressable
-                key={option.key}
-                onPress={() => setPeriod(option)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: option.key === period.key }}
-                className="flex-1 items-center rounded-full py-[7px]"
-                style={{
-                  backgroundColor:
-                    option.key === period.key ? "#FFFFFF" : undefined,
-                }}
-              >
-                <Text className="text-[13px]">{option.label(t)}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <SegmentedControl
+            options={DATA_PERIODS.map((option) => ({
+              key: option.key,
+              label: option.label(t),
+            }))}
+            selected={period.key}
+            onSelect={(key) => setPeriod(findByKey(DATA_PERIODS, key))}
+          />
         )}
 
         <view.Component period={period} />
