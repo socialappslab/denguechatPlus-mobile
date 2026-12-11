@@ -1,16 +1,13 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { deserialize } from "jsonapi-fractal";
 import {
   FlatList,
   ListRenderItem,
   Platform,
   RefreshControl,
 } from "react-native";
-import { useIsFocused } from "expo-router/react-navigation";
-import * as Sentry from "@sentry/react-native";
-import { useDebounceCallback } from "usehooks-ts";
+import { useDebounceValue } from "usehooks-ts";
 
 import {
   FilterButton,
@@ -25,160 +22,56 @@ import {
 import { countSetFilters, getInitialsBase } from "@/util";
 import Colors from "@/constants/Colors";
 import { axios } from "@/config/axios";
-
 import { useBrigades } from "@/hooks/useBrigades";
+import { usePaginatedList } from "@/hooks/usePaginatedList";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
+import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 import { Team } from "@/schema";
 
 export default function SelectBrigade() {
   const { t } = useTranslation();
-  const isFocused = useIsFocused();
-  const [searchText, setSearchText] = useState<string>("");
-  const [currentPage, setCurrentPage] = useState<number>(1);
-
-  const [dataList, setDataList] = useState<Team[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState("");
-  const [hasMore, setHasMore] = useState(true);
-
   const router = useRouter();
   const { filters, setSelection } = useBrigades();
 
-  const fetchData = async (
-    page: number,
-    query: string,
-    sectorId?: number,
-    wedgeId?: number,
-  ) => {
-    setError("");
-    try {
-      const response = await axios.get("teams", {
+  const [searchText, setSearchText] = useState("");
+  const [query] = useDebounceValue(searchText, 700);
+  const sectorId = filters?.sector?.id;
+  const wedgeId = filters?.wedge?.id;
+
+  const teams = usePaginatedList<Team>(
+    ["teams", { query, sectorId, wedgeId }],
+    (page) =>
+      axios.get("teams", {
         params: {
           sort: "name",
           order: "asc",
+          page: { number: page, size: 15 },
           filter: {
-            number: page,
-            size: 15,
             name: query,
             sector_id: sectorId,
             wedge_id: wedgeId,
           },
         },
-      });
+      }),
+  );
+  useRefreshOnFocus(teams.refetch);
+  const pullToRefresh = usePullToRefresh(teams.refetch);
 
-      const data = response.data;
-
-      if (data) {
-        const deserializedData = deserialize<Team>(data);
-        if (!deserializedData || !Array.isArray(deserializedData)) return;
-
-        if (page === 1) {
-          setDataList(deserializedData);
-        } else {
-          setDataList((prevData) => {
-            let updatedList = [...prevData, ...deserializedData];
-
-            const uniqueList = Array.from(
-              new Set(updatedList.map((item) => item.id)),
-            )
-              .map((id) => updatedList.find((item) => item.id === id))
-              .filter((item): item is Team => item !== undefined);
-
-            return uniqueList;
-          });
-        }
-
-        setHasMore(data.links?.self !== data.links?.last);
-      }
-    } catch (error) {
-      setError(t("errorCodes.generic"));
-      Sentry.captureException(error);
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
-    }
-  };
-
-  const debouncedFetchData = useDebounceCallback(fetchData, 700);
-
-  const handleSearch = async (query: string) => {
-    setSearchText(query);
-    setCurrentPage(1);
-    setHasMore(true);
-    setLoading(true);
-    debouncedFetchData(1, query, filters?.sector?.id, filters?.wedge?.id);
-  };
-
-  const loadMoreData = () => {
-    if (!loadingMore && hasMore) {
-      setLoadingMore(true);
-      const nextPage = currentPage + 1;
-
-      setCurrentPage(nextPage);
-      debouncedFetchData(
-        nextPage,
-        searchText,
-        filters?.sector?.id,
-        filters?.wedge?.id,
-      );
-    }
-  };
-
-  const renderSpinner = () => {
-    if (!loadingMore) return null;
-
-    return (
-      <View className="py-4">
-        <Loading />
-      </View>
-    );
-  };
-
-  const onPressElement = (team: Team) => {
+  function onPressElement(team: Team) {
     setSelection({ newBrigade: team, newHouseBlock: undefined });
     router.back();
-  };
+  }
 
-  const onPressFilter = () => {
-    router.push("/filters-brigade");
-  };
-
-  const firstLoad = () => {
-    setSearchText("");
-    setDataList([]);
-    setHasMore(true);
-    setCurrentPage(1);
-    fetchData(1, "", filters?.sector?.id, filters?.wedge?.id);
-  };
-
-  useEffect(() => {
-    if (isFocused) {
-      firstLoad();
-    }
-  }, [isFocused, filters]);
-
-  const renderItem: ListRenderItem<Team> = ({ item: team }) => {
-    return (
-      <ListItem
-        key={String(team.id)}
-        square
-        title={`${team?.name}`}
-        initials={getInitialsBase(String(team.name), "")}
-        onPressElement={() => onPressElement(team)}
-        filled={`${team?.sector} - ${team?.wedge}`}
-      />
-    );
-  };
-
-  const showNoResultsOrErrors = () => {
-    if (error) {
-      return <Text>{error}</Text>;
-    }
-    if (!loading && dataList?.length === 0 && !hasMore) {
-      return <Text>{t("config.noResults")}</Text>;
-    }
-    return null;
-  };
+  const renderItem: ListRenderItem<Team> = ({ item: team }) => (
+    <ListItem
+      key={String(team.id)}
+      square
+      title={`${team?.name}`}
+      initials={getInitialsBase(String(team.name), "")}
+      onPressElement={() => onPressElement(team)}
+      filled={`${team?.sector} - ${team?.wedge}`}
+    />
+  );
 
   return (
     <SafeAreaView edges={["right", "bottom", "left"]}>
@@ -190,41 +83,55 @@ export default function SelectBrigade() {
               className="flex-1"
               placeholder={t("config.search")}
               value={searchText}
-              onClear={() => handleSearch("")}
-              onChangeText={handleSearch}
+              onClear={() => setSearchText("")}
+              onChangeText={setSearchText}
             />
           </View>
           <FilterButton
             filters={countSetFilters(filters, ["wedge", "sector"])}
-            onPress={onPressFilter}
+            onPress={() => router.push("/filters-brigade")}
           />
         </View>
-        {loading && (
+        {teams.isLoading ? (
           <View className="my-4">
             <Loading />
           </View>
-        )}
-        {!loading && (
+        ) : (
           <FlatList
             contentContainerStyle={{ paddingBottom: 20 }}
-            data={dataList}
+            data={teams.items}
             refreshControl={
               <RefreshControl
                 progressViewOffset={Platform.OS === "ios" ? 20 : undefined}
-                refreshing={loading || loadingMore}
-                onRefresh={firstLoad}
                 colors={[Colors.light.primary]}
                 tintColor={Colors.light.primary}
+                {...pullToRefresh}
               />
             }
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
             renderItem={renderItem}
             keyExtractor={(item) => String(item.id)}
-            onEndReached={loadMoreData}
+            onEndReached={() => {
+              if (teams.hasNextPage && !teams.isFetchingNextPage) {
+                teams.fetchNextPage();
+              }
+            }}
             onEndReachedThreshold={0.9}
-            ListEmptyComponent={showNoResultsOrErrors}
-            ListFooterComponent={renderSpinner}
+            ListEmptyComponent={
+              <Text>
+                {teams.isError
+                  ? t("errorCodes.generic")
+                  : t("config.noResults")}
+              </Text>
+            }
+            ListFooterComponent={
+              teams.isFetchingNextPage ? (
+                <View className="py-4">
+                  <Loading />
+                </View>
+              ) : null
+            }
           />
         )}
       </View>

@@ -261,6 +261,7 @@ export interface VisitResponse {
     attributes: {
       /** Optional while the mobile release rolls out ahead of the backend. */
       pointAwards?: PointAward[];
+      earnedRewards?: RewardLevel[];
     };
   };
 }
@@ -356,6 +357,7 @@ export interface Comment {
     accountId: number;
     userName: string;
     lastName: string;
+    avatarUrl?: string | null;
   };
   photos?: {
     photo_url: string;
@@ -372,6 +374,7 @@ export interface Post {
     accountId: number;
     userName: string;
     lastName: string;
+    avatarUrl?: string | null;
   };
   location: string;
   postText: string;
@@ -421,7 +424,11 @@ export interface TeamResponse {
         userAccountId?: number;
         userProfileId?: number;
         fullName: string;
+        avatarUrl?: string | null;
         rol: "admin" | "brigadista" | "facilitador";
+        workedHouses: number;
+        positiveContainers: number;
+        rewards: MemberRewardTrack[];
       }[];
       organizations: {
         id: number;
@@ -439,4 +446,114 @@ export interface TeamResponse {
       sitesStatuses: object;
     };
   };
+}
+
+export interface RewardLevel {
+  userRewardId?: number;
+  metric?: RewardMetric;
+  id: number;
+  code: string;
+  name: string;
+  description: string | null;
+  threshold: number;
+  position: number;
+  earned: boolean;
+  earnedAt: string | null;
+  new: boolean;
+  imageUrl: string | null;
+  lockedImageUrl: string | null;
+  colorPrimary: string | null;
+  colorSecondary: string | null;
+  colorBackground: string | null;
+  ringGradient: string[];
+}
+
+export type RewardMetric = "worked_houses" | "positive_containers";
+
+export interface RewardTrack {
+  code: string;
+  name: string;
+  metric: RewardMetric;
+  currentValue: number;
+  nextLevel: {
+    id: number;
+    code: string;
+    name: string;
+    threshold: number;
+    remaining: number;
+  } | null;
+  levels: RewardLevel[];
+}
+
+export type EarnedRewardLevel = Pick<
+  RewardLevel,
+  | "id"
+  | "code"
+  | "name"
+  | "threshold"
+  | "position"
+  | "imageUrl"
+  | "colorPrimary"
+  | "colorSecondary"
+  | "colorBackground"
+  | "ringGradient"
+>;
+
+/** All-time earned levels of one reward track, as `GET /teams/:id` lists them per member. */
+export interface MemberRewardTrack {
+  code: string;
+  metric: RewardMetric;
+  earnedCount: number;
+  earned: EarnedRewardLevel[];
+}
+
+export interface JsonApiResource<T> {
+  data: { id: string; type: string; attributes: T };
+}
+
+export interface TeamStats {
+  housesVisited: number;
+  housesWorked: number;
+  containersRegistered: number;
+  positiveContainers: number;
+  wedgeTotalHouses: number;
+}
+
+export type RiskColor = "green" | "yellow" | "red";
+export type RiskCounts = Record<RiskColor, number>;
+
+export interface HouseBlockRisk {
+  start: RiskCounts;
+  end: RiskCounts;
+  transitions: { from: RiskColor; to: RiskColor; count: number }[];
+}
+
+export interface TarikiRankingRow {
+  position: number;
+  teamId: number;
+  name: string;
+  sectorName: string;
+  wedgeName: string | null;
+  houseBlockNames: string[];
+  tarikiHouses: number;
+  totalHouses: number;
+  mine: boolean;
+}
+
+export interface AvatarOption {
+  id: number;
+  baseCode: string;
+  position: number;
+  imageUrl: string | null;
+  variants: { rewardLevelId: number; imageUrl: string | null }[];
+}
+
+export interface MyVisit {
+  id: number | string;
+  visitedAt: string;
+  status: "green" | "yellow" | "red" | null;
+  houseReferenceCode: string;
+  permissionGranted: boolean;
+  permissionLabel: string | null;
+  offline?: boolean;
 }

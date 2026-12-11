@@ -38,6 +38,7 @@ import { extractAxiosErrorData } from "@/util";
 import { useNetInfo } from "@react-native-community/netinfo";
 import { Link } from "expo-router";
 import { LOG } from "@/util/logger";
+import { fontFamily } from "@/constants/Styles";
 import { useMutation } from "@tanstack/react-query";
 import { axios } from "@/config/axios";
 import useSessionStore from "@/hooks/useSessionStore";
@@ -300,6 +301,7 @@ export default function Login() {
                           ref={phoneInput}
                           textStyle={{
                             height: 26,
+                            fontFamily,
                             color: "black",
                           }}
                           initialValue={value}

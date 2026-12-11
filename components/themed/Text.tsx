@@ -1,4 +1,5 @@
 import { Text as DefaultText } from "react-native";
+import { fontFamily } from "@/constants/Styles";
 import { useThemeColor, ThemeProps } from "@/components/themed/useThemeColor";
 
 export type TextProps = ThemeProps &
@@ -31,7 +32,7 @@ export function Text(props: TextProps) {
 
   return (
     <DefaultText
-      style={[{ color }, style]}
+      style={[{ color, fontFamily }, style]}
       {...otherProps}
       className={`${classNameMap[type]} ${className}`}
     />

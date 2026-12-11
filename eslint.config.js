@@ -13,6 +13,23 @@ module.exports = defineConfig([
     rules: {
       "react-hooks/refs": "warn",
       "react-hooks/set-state-in-effect": "warn",
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "react-native",
+              importNames: ["Text"],
+              message:
+                "Use Text from @/components/themed so text renders in Inter.",
+            },
+          ],
+        },
+      ],
     },
+  },
+  {
+    files: ["components/themed/Text.tsx"],
+    rules: { "no-restricted-imports": "off" },
   },
 ]);

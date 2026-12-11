@@ -1,3 +1,4 @@
+import { useRewardNotifications } from "@/hooks/useRewardNotifications";
 import Button from "@/components/themed/Button";
 import { Link, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -30,6 +31,7 @@ import { useFilters } from "@/hooks/useFilters";
 import { useNetInfo } from "@react-native-community/netinfo";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons/static";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useRefreshOnFocus } from "@/hooks/useRefreshOnFocus";
 import { useInspectionPhotos } from "@/hooks/useInspectionPhotos";
 import * as Sentry from "@sentry/react-native";
@@ -261,7 +263,6 @@ export default function Visits() {
 
   const [selectedVisit, setSelectedVisit] = useState<QuestionnaireState>();
   const [success, setSuccess] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
 
   const sectorId = filters.sector?.id ?? null;
   const wedgeId = filters.wedge?.id ?? null;
@@ -325,19 +326,16 @@ export default function Visits() {
     }
   }, [ownerOfVisits, setOwnerOfVisits, teamMemberOptions, userProfile]);
 
-  async function onRefresh() {
+  const pullToRefresh = usePullToRefresh(async () => {
     try {
-      setRefreshing(true);
       // The brigade can change from the web, and offline we keep the cached one.
       await fetchUserProfile().catch(() => {});
       await Promise.all([team.refetch(), reports.refetch()]);
     } catch (error) {
       console.error(error);
       Sentry.captureException(error);
-    } finally {
-      setRefreshing(false);
     }
-  }
+  });
 
   const synchronizeVisit = async (visit: any) => {
     // NOTE: copying the visit since we're going to mutate a reference
@@ -360,7 +358,11 @@ export default function Visits() {
           type: "image/jpeg",
         });
       }
-      await createVisit.mutateAsync(form);
+      const account = String(newVisit.userAccountId);
+      const response = await createVisit.mutateAsync(form);
+      useRewardNotifications
+        .getState()
+        .receive(account, response.data.data.attributes.earnedRewards ?? []);
       await deleteInspectionPhotosFromVisit(visitId);
       cleanUpStoredVisit(newVisit);
       setSuccess(true);
@@ -389,7 +391,7 @@ export default function Visits() {
   return (
     <ScrollView
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        <RefreshControl {...pullToRefresh} />
       }
     >
       <CheckTeam view="visit">

@@ -95,41 +95,62 @@
       "homes": "Residências",
       "myBrigade": "Minha Brigada",
       "visit": "Visitas",
-      "data": "Dados",
+      "data": "Conquistas",
       "profile": "Perfil"
     },
     "data": {
-      "presets": {
-        "today": "Hoje",
-        "last30Days": "30 dias",
-        "last6Months": "6 meses"
+      "views": {
+        "logros": "Conquistas",
+        "risk": "Risco",
+        "ranking": "Ranking"
       },
+      "wedgeScope": "Dados da {{wedge}}",
       "kpi": {
-        "housesVisited": "Casas visitadas",
-        "housesVisitedDesc": "Total de casas visitadas no período",
+        "housesWorked": "Casas trabalhadas",
+        "housesWorkedDesc": "Total de casas trabalhadas no período",
         "positiveContainers": "Recipientes positivos",
-        "positiveContainersDesc": "Recipientes com larvas de mosquito encontrados",
-        "coverage": "Acesso às casas (Cobertura)",
+        "positiveContainersDesc": "Recipientes com larvas de mosquito",
+        "coverage": "Acesso às casas (cobertura)",
         "coverageDesc": "Porcentagem de casas atribuídas visitadas",
-        "housesWithAedes": "Casas com Aedes",
-        "housesWithAedesDesc": "Porcentagem de casas com acesso onde Aedes foi encontrado"
+        "housesWithAedes": "Casas com criadouros de Aedes",
+        "housesWithAedesDesc": "Porcentagem de casas acessíveis com criadouros de Aedes (total)"
       },
       "charts": {
-        "houseAccessStatus": "Status de acesso às casas",
-        "houseAccessStatusDesc": "Resultados das visitas por tipo de acesso",
-        "containerTypesWithMostPositives": "Recipientes positivos com Aedes",
-        "containerTypesWithMostPositivesDesc": "Distribuição de recipientes onde Aedes foi encontrado",
+        "houseAccessStatus": "Estado de acesso à casa",
+        "houseAccessStatusDesc": "Resultado das visitas por tipo de acesso",
         "containerTypesInspected": "Tipos de recipientes inspecionados",
         "containerTypesInspectedDesc": "Total de cada tipo de recipiente verificado",
-        "riskChangeInCity": "Mudança de risco na cidade",
-        "riskChangeInCityDesc": "Distribuição do nível de risco ao longo do tempo",
-        "houseColorDistribution": "Distribuição de cor das casas",
-        "tapSlice": "Toque em uma fatia"
+        "tapSlice": "Toque em uma fatia",
+        "noData": "Sem dados para este período."
       },
-      "legends": {
-        "green": "Verde: Recipientes bem fechados ou sem recipientes",
-        "yellow": "Amarelo: Recipientes sem proteção",
-        "red": "Vermelho: Recipientes positivos"
+      "risk": {
+        "heading": "Grupo de casas da brigada",
+        "change": "Mudança de risco",
+        "changeDesc": "Distribuição das casas por estado no início do período e hoje",
+        "start": "Início do período",
+        "end": "Hoje",
+        "houses": {
+          "green": "Casa verde",
+          "yellow": "Casa amarela",
+          "red": "Casa vermelha"
+        },
+        "colors": {
+          "green": "Verde",
+          "yellow": "Amarelo",
+          "red": "Vermelho"
+        },
+        "transitions": "Casas que mudaram de estado",
+        "transitionsDesc": "Quantidade de casas segundo sua última mudança no período",
+        "noHouseBlock": "Você ainda não tem um grupo de casas atribuído."
+      },
+      "ranking": {
+        "title": "Brigadas com mais Casas Tariki",
+        "today": "Hoje",
+        "definitionTerm": "Casa Tariki:",
+        "definition": "4 visitas em 2 meses, sem recipientes positivos ou potenciais.",
+        "mine": "Sua brigada",
+        "tarikiHouses": "Casas Tariki",
+        "empty": "Ainda não há brigadas com Casas Tariki."
       }
     },
     "drawer": {
@@ -317,6 +338,51 @@
           "subtitle": "Este lugar agora é Tariki",
           "description": "{{brigadistPoints}} pontos foram atribuídos a você e {{brigadePoints}} pontos à sua brigada. Ótimo trabalho!",
           "button": "Aceitar pontos"
+        },
+        "rewards": {
+          "title": "Seu esforço merece um prêmio!",
+          "summary": "Você ganhou {{count}} recompensas!",
+          "equipped": "Equipado",
+          "viewProfile": "Ver no meu perfil",
+          "houses": "{{count}} casas trabalhadas",
+          "containers": "{{count}} recipientes positivos identificados",
+          "pendingTitle": "Sincronização pendente",
+          "pendingDescription": "Ao sincronizar sua visita, verificaremos se você ganhou novos prêmios ou medalhas.",
+          "heading": {
+            "multi": "Visita com recompensas!",
+            "tariki": "Nova casa Tariki!",
+            "medal": "Nova medalha!",
+            "skin": "Novo prêmio!"
+          },
+          "label": {
+            "tariki": "Casa Tariki",
+            "medal": "Nova medalha",
+            "skin": "Novo prêmio"
+          },
+          "accept": {
+            "multi": "Continuar",
+            "tariki": "Aceitar pontos",
+            "medal": "Aceitar medalha",
+            "skin": "Aceitar"
+          },
+          "where": {
+            "medal": "Encontre sua medalha em",
+            "skin": "Encontre seu prêmio em",
+            "both": "Encontre sua medalha e seu prêmio em"
+          },
+          "place": {
+            "medal": "Meu Perfil › Minhas Medalhas",
+            "skin": "Meu Perfil › Meus Prêmios",
+            "both": "Meu Perfil"
+          },
+          "pointsSplit": "+{{brigadistPoints}} pontos para você e +{{brigadePoints}} para sua brigada",
+          "found_one": "Por encontrar {{count}} recipiente positivo",
+          "found_other": "Por encontrar {{count}} recipientes positivos",
+          "housePraise": "Casa {{code}} · Ótimo trabalho!",
+          "praise": "Ótimo trabalho!",
+          "wearNow": "Equipar agora",
+          "wearPrize": "Equipar meu prêmio agora",
+          "myMedals": "Ver minhas medalhas"
         }
       },
       "synchronizedVisit": "Visita sincronizada"
@@ -327,13 +393,11 @@
         "yellow": "Locais Amarelos",
         "red": "Locais Vermelhos"
       },
-      "teamLeader": "Facilitador",
       "facilitador": "Facilitador",
       "cards": {
         "numberVisits": "Número de visitas",
         "numberSites": "Número de locais",
-        "numberThisWeek": "esta semana",
-        "participants": "Participantes da Brigada"
+        "numberThisWeek": "esta semana"
       },
       "joinBrigade": {
         "messages": {
@@ -342,11 +406,78 @@
           "profile": "Para ver mais informações, você precisa ingressar em uma brigada. Fale com um facilitador para ingressar em uma."
         },
         "action": "Ingressar em uma brigada"
+      },
+      "heading": "Minha brigada",
+      "totalHouses": "Total de casas na {{wedge}}",
+      "kpi": {
+        "housesWorked": "Casas trabalhadas",
+        "housesVisited": "Casas visitadas",
+        "containersRegistered": "Recipientes registrados",
+        "positiveContainers": "Recipientes positivos"
+      },
+      "points": "Pontos de {{team}}",
+      "houseStatus": {
+        "title": "Estado das casas",
+        "green": "Casas verdes",
+        "yellow": "Casas amarelas",
+        "red": "Casas vermelhas"
+      },
+      "members": {
+        "title": "Brigadistas",
+        "rewardsHeader": "Prêmios · Medalhas",
+        "workedHouses_one": "{{count}} casa trabalhada",
+        "workedHouses_other": "{{count}} casas trabalhadas",
+        "positives_one": "{{count}} positivo",
+        "positives_other": "{{count}} positivos",
+        "skins_zero": "Sem prêmios",
+        "skins_one": "{{count}} prêmio",
+        "skins_other": "{{count}} prêmios",
+        "stars_zero": "Sem medalhas",
+        "stars_one": "{{count}} medalha",
+        "stars_other": "{{count}} medalhas"
       }
     },
     "brigadistProfile": {
-      "pointsOf": "Pontos de",
-      "myPoints": "Meus pontos"
+      "roles": {
+        "brigadista": "Brigadista",
+        "facilitador": "Facilitador",
+        "admin": "Administrador"
+      },
+      "currentBrigade": "Brigada atual",
+      "avatar": {
+        "title": "Personalizar avatar",
+        "avatar": "Avatar",
+        "avatarN": "Avatar {{number}}",
+        "chosen": "Escolhido",
+        "choose": "Escolher",
+        "prize": "Prêmio",
+        "prizeHint": "Escolha um prêmio desbloqueado para o seu avatar usar.",
+        "noPrize": "Sem prêmio",
+        "wear": "Usar",
+        "worn": "Usando",
+        "housesLeft_one": "Mais {{count}} casa",
+        "housesLeft_other": "Mais {{count}} casas",
+        "offline": "Conecte-se à internet para mudar seu avatar",
+        "error": "Não conseguimos salvar seu avatar. Tente novamente.",
+        "loadError": "Não conseguimos carregar os avatares."
+      },
+      "lastMonthVisits": "Visitas do último mês",
+      "vsPreviousMonth": "{{value}}% vs. mês anterior",
+      "recentActivity": {
+        "title": "Atividade recente",
+        "empty": "Você ainda não tem visitas registradas",
+        "error": "Não conseguimos carregar sua atividade recente",
+        "complete": "Visita completa",
+        "incomplete": "Visita sem permissão",
+        "today": "Hoje",
+        "yesterday": "Ontem",
+        "unsynced": "Não sincronizada",
+        "house": {
+          "green": "Casa verde",
+          "yellow": "Casa amarela",
+          "red": "Casa vermelha"
+        }
+      }
     },
     "errorCodes": {
       "46": "Credenciais inválidas",
@@ -360,6 +491,48 @@
       "mustUpdateAppTitle": "Nova atualização",
       "mustUpdateAppDescription": "Você deve atualizar o aplicativo para continuar usando o DengueChatPlus"
     },
-    "internetRequired": "É necessária conexão com a Internet para realizar esta ação"
+    "internetRequired": "É necessária conexão com a Internet para realizar esta ação",
+    "rewards": {
+      "skins": {
+        "title": "Meus Prêmios",
+        "subtitle": "Por casas trabalhadas",
+        "unit_one": "casa trabalhada",
+        "unit_other": "casas trabalhadas",
+        "current": "Prêmio atual",
+        "unlockedWith_one": "Desbloqueada com {{count}} casa trabalhada",
+        "unlockedWith_other": "Desbloqueada com {{count}} casas trabalhadas",
+        "firstTitle": "Ganhe seu primeiro prêmio",
+        "firstHint_one": "Chegue a {{count}} casa trabalhada para desbloquear {{name}}",
+        "firstHint_other": "Chegue a {{count}} casas trabalhadas para desbloquear {{name}}",
+        "toNext_one": "Mais {{count}} casa trabalhada para desbloquear {{name}}",
+        "toNext_other": "Mais {{count}} casas trabalhadas para desbloquear {{name}}",
+        "allUnlocked": "Todos os prêmios desbloqueados",
+        "inUse": "Em uso",
+        "unlocked": "Desbloqueada",
+        "housesLeft_one": "Mais {{count}} casa",
+        "housesLeft_other": "Mais {{count}} casas"
+      },
+      "stars": {
+        "title": "Minhas Medalhas",
+        "subtitle": "Por recipientes positivos encontrados nas casas",
+        "unit_one": "recipiente positivo",
+        "unit_other": "recipientes positivos",
+        "toNext_one": "Mais {{count}} recipiente positivo para «{{name}}»",
+        "toNext_other": "Mais {{count}} recipientes positivos para «{{name}}»",
+        "allEarned": "Todas as medalhas conquistadas!",
+        "earned": "Conquistada",
+        "missing": "Faltam {{count}}"
+      }
+    },
+    "periods": {
+      "label": "Período",
+      "today": "Hoje",
+      "days_one": "{{count}} dia",
+      "days_other": "{{count}} dias",
+      "months_one": "{{count}} mês",
+      "months_other": "{{count}} meses",
+      "years_one": "{{count}} ano",
+      "years_other": "{{count}} anos"
+    }
   }
 }

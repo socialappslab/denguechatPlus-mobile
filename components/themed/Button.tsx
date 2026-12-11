@@ -1,6 +1,7 @@
 import { ThemeProps } from "@/components/themed/useThemeColor";
 import React from "react";
-import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
+import { TouchableOpacity, TouchableOpacityProps } from "react-native";
+import { Text } from "./Text";
 
 interface ButtonProps extends ThemeProps, TouchableOpacityProps {
   title: string;

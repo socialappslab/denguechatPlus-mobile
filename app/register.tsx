@@ -30,6 +30,7 @@ import { useRouter } from "expo-router";
 import { extractAxiosErrorData } from "@/util";
 import Toast from "react-native-toast-message";
 import * as Sentry from "@sentry/react-native";
+import { fontFamily } from "@/constants/Styles";
 
 interface City {
   id: string;
@@ -435,6 +436,7 @@ export default function Register() {
                       ref={phoneRef}
                       textStyle={{
                         height: 26,
+                        fontFamily,
                         color: "black",
                       }}
                       onChangePhoneNumber={(number, country) => {

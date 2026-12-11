@@ -1,7 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
 
-import { FontFamily } from "@/constants/Styles";
+import { Text } from "./Text";
 import CheckGreen from "@/assets/images/icons/check-green-circle.svg";
 import ErrorRed from "@/assets/images/icons/error-red-circle.svg";
 import { ToastProps } from "@/config/toast";
@@ -48,11 +48,10 @@ const styles = StyleSheet.create({
   },
   text1: {
     color: "#292524",
-    fontFamily: FontFamily.medium,
+    fontWeight: "500",
   },
   text2: {
     color: "#44403C",
     fontSize: 12,
-    fontFamily: FontFamily.regular,
   },
 });

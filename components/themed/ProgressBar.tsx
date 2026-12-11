@@ -1,4 +1,5 @@
 import React from "react";
+import { View as RNView } from "react-native";
 import { View } from "./View";
 import { Text } from "./Text";
 
@@ -14,10 +15,10 @@ export const ProgressBar = ({
   colorClassName,
 }: ProgressBarProps) => {
   return (
-    <View className="flex items-start mb-4">
+    <View className="mb-4">
       <Text className="text-gray-800 font-medium mr-4 mb-2">{label}</Text>
-      <View className="flex-row items-center">
-        <View className="relative w-11/12 rounded-full h-2">
+      <RNView style={{ flexDirection: "row", alignItems: "center" }}>
+        <RNView style={{ flex: 1, height: 8 }}>
           <View
             className={`absolute top-0 left-0 h-full rounded-full ${colorClassName} opacity-30`}
             style={{ width: `100%` }}
@@ -26,9 +27,14 @@ export const ProgressBar = ({
             className={`absolute top-0 left-0 h-full rounded-full ${colorClassName}`}
             style={{ width: `${progress}%` }}
           ></View>
-        </View>
-        <Text className="text-gray-800 font-medium ml-2">{progress}%</Text>
-      </View>
+        </RNView>
+        <Text
+          className="text-gray-800 font-medium ml-2"
+          style={{ minWidth: 48, textAlign: "right" }}
+        >
+          {progress}%
+        </Text>
+      </RNView>
     </View>
   );
 };

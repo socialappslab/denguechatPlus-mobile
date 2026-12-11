@@ -9,7 +9,7 @@ import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons/static";
 
 import { ThemeProps, useThemeColor } from "./useThemeColor";
-import { FontFamily } from "@/constants/Styles";
+import { fontFamily } from "@/constants/Styles";
 import { IconMaterial } from "./IconMaterial";
 import { View } from "./View";
 import Clear from "@/assets/images/icons/clear.svg";
@@ -57,7 +57,7 @@ export function TextInput({
   const styleInput: StyleProp<TextStyle> = {
     backgroundColor,
     color,
-    fontFamily: FontFamily.regular,
+    fontFamily,
     // Adding p-0 due to a height problem after migrating to SDK 53
     // https://github.com/facebook/react-native/issues/36861#issuecomment-3041795703
     padding: 0,
