@@ -480,6 +480,7 @@
       }
     },
     "errorCodes": {
+      "2": "O campo não pode estar vazio",
       "46": "Credenciais inválidas",
       "48": "O usuário '{{field}}' já está em uso",
       "49": "O telefone '{{field}}' já está em uso",
