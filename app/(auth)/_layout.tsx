@@ -31,6 +31,11 @@ import { useBrigades } from "@/hooks/useBrigades";
 import { useQuestionnaireImagePrefetch } from "@/hooks/useQuestionnaireImagePrefetch";
 import { isFacilitatorOrAbove } from "@/schema";
 
+// Without an anchor the drawer opens the first group on disk, not the first declared screen.
+export const unstable_settings = {
+  anchor: "(tabs)",
+};
+
 function CustomDrawerContent() {
   const router = useRouter();
   const userProfile = useStore((state) => state.userProfile);

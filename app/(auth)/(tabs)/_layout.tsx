@@ -47,7 +47,6 @@ export default function TabLayout({ lightColor, darkColor }: ThemeProps) {
 
   return (
     <Tabs
-      initialRouteName="index"
       screenOptions={{
         headerStyle: { backgroundColor },
         headerTitleAlign: "center",

@@ -32,8 +32,7 @@ export {
 } from "expo-router";
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: "(auth)/(tabs)/index",
+  anchor: "(auth)",
 };
 
 function RootLayout() {
@@ -61,7 +60,7 @@ function RootLayoutNav() {
 
       <Providers>
         <Stack>
-          <Stack.Protected guard={!!session}>
+          <Stack.Protected guard={!!session} redirectTo="login">
             <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           </Stack.Protected>
 
