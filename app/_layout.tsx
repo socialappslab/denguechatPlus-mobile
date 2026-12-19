@@ -31,10 +31,6 @@ export {
   ErrorBoundary,
 } from "expo-router";
 
-export const unstable_settings = {
-  anchor: "(auth)",
-};
-
 function RootLayout() {
   const { i18n } = useTranslation();
 
@@ -64,7 +60,7 @@ function RootLayoutNav() {
             <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           </Stack.Protected>
 
-          <Stack.Protected guard={!session}>
+          <Stack.Protected guard={!session} redirectTo="(auth)">
             <Stack.Screen name="login" options={{ headerShown: false }} />
             <Stack.Screen name="register" options={{ headerShown: false }} />
             <Stack.Screen
