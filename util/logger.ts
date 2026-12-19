@@ -1,12 +1,23 @@
 import {
   logger,
   consoleTransport,
-  fileAsyncTransport,
+  transportFunctionType,
 } from "react-native-logs";
-import * as FileSystem from "expo-file-system";
+import { File, Paths } from "expo-file-system";
+
+// `fileAsyncTransport` from react-native-logs closes the file before the write
+// finishes on SDK 58, where `FileHandle.writeBytes` is async.
+const fileTransport: transportFunctionType<object> = ({ msg }) => {
+  try {
+    const file = new File(Paths.document, "log");
+    file.writeSync(`${msg}\n`, { append: file.exists });
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 const LOG = logger.createLogger({
-  transport: __DEV__ ? consoleTransport : fileAsyncTransport,
+  transport: __DEV__ ? consoleTransport : fileTransport,
   severity: __DEV__ ? "debug" : "error",
   transportOptions: {
     colors: {
@@ -14,7 +25,6 @@ const LOG = logger.createLogger({
       warn: "yellowBright",
       error: "redBright",
     },
-    FS: FileSystem,
   },
   enabledExtensions: ["CACHE", "VISITS"],
 });
