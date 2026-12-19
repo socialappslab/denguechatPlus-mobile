@@ -2,8 +2,7 @@ import MaterialDesignIcons from "@react-native-vector-icons/material-design-icon
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ComponentProps, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { View as RNView } from "react-native";
-import { RefreshControl } from "react-native-gesture-handler";
+import { RefreshControl, View as RNView } from "react-native";
 
 import { BrigadeHeading } from "@/components/brigade/BrigadeHeading";
 import { MemberRow } from "@/components/brigade/MemberRow";
