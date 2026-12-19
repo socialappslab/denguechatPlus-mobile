@@ -309,7 +309,7 @@ export default function NewPost() {
                   primary
                   disabled={!isValid}
                   title={t("chat.actions.post")}
-                  onPress={handleSubmit(onSubmitHandler)}
+                  onPress={() => handleSubmit(onSubmitHandler)()}
                 />
               </View>
             </View>

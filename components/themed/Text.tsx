@@ -1,9 +1,12 @@
-import { Text as DefaultText } from "react-native";
+import {
+  Text as DefaultText,
+  TextProps as DefaultTextProps,
+} from "react-native";
 import { fontFamily } from "@/constants/Styles";
 import { useThemeColor, ThemeProps } from "@/components/themed/useThemeColor";
 
 export type TextProps = ThemeProps &
-  DefaultText["props"] & {
+  DefaultTextProps & {
     type?: "title" | "header" | "default" | "text" | "small" | "subtitle";
   };
 

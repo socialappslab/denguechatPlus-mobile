@@ -31,6 +31,11 @@ import { useBrigades } from "@/hooks/useBrigades";
 import { useQuestionnaireImagePrefetch } from "@/hooks/useQuestionnaireImagePrefetch";
 import { isFacilitatorOrAbove } from "@/schema";
 
+// Without an anchor, signing in opens the first group on disk: (chat).
+export const unstable_settings = {
+  anchor: "(tabs)",
+};
+
 function CustomDrawerContent() {
   const router = useRouter();
   const userProfile = useStore((state) => state.userProfile);
@@ -254,7 +259,11 @@ export default function AuthLayout() {
             swipeEdgeWidth: 0,
           }}
         >
+          {/* Navigating to a group that is not declared here silently lands on the first one. */}
           <Drawer.Screen name="(tabs)" />
+          <Drawer.Screen name="(chat)" />
+          <Drawer.Screen name="(config)" />
+          <Drawer.Screen name="(visit)" />
         </Drawer>
       </BottomSheetModalProvider>
     </GestureHandlerRootView>

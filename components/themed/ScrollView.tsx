@@ -1,7 +1,10 @@
-import { ScrollView as DefaultScrollView } from "react-native";
+import {
+  ScrollView as DefaultScrollView,
+  ScrollViewProps as DefaultScrollViewProps,
+} from "react-native";
 import { ThemeProps, useThemeColor } from "@/components/themed/useThemeColor";
 
-export type ScrollViewProps = ThemeProps & DefaultScrollView["props"];
+export type ScrollViewProps = ThemeProps & DefaultScrollViewProps;
 
 export function ScrollView(props: ScrollViewProps) {
   const { style, lightColor, darkColor, ...otherProps } = props;

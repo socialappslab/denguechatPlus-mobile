@@ -6,7 +6,7 @@ import {
   useForm,
 } from "react-hook-form";
 import { Trans, useTranslation } from "react-i18next";
-import { TextInput as RNTextInput, TouchableOpacity } from "react-native";
+import { TextInputInstance, TouchableOpacity } from "react-native";
 import CountryPicker, {
   Country,
   CountryCode,
@@ -69,7 +69,7 @@ export default function Login() {
   const setOwnerOfVisits = useStore((state) => state.setOwnerOfVisits);
 
   const phoneInput = useRef<PhoneInput>(null);
-  const refPassword = useRef<RNTextInput>(null);
+  const refPassword = useRef<TextInputInstance>(null);
   const authErrorCount = useRef(0);
 
   const {
@@ -360,7 +360,7 @@ export default function Login() {
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
-                    onSubmitEditing={handleSubmit(onSubmitHandler)}
+                    onSubmitEditing={() => handleSubmit(onSubmitHandler)()}
                   />
                 )}
                 name="password"
@@ -388,7 +388,7 @@ export default function Login() {
               disabled={logIn.isPending}
               className="mb-4"
               title={t("login.action")}
-              onPress={handleSubmit(onSubmitHandler)}
+              onPress={() => handleSubmit(onSubmitHandler)()}
             />
 
             <View className="flex flex-row items-center justify-center mt-4 mb-2">

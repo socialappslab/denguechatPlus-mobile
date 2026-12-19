@@ -9,7 +9,7 @@
 
 ## Architecture
 
-- **Framework**: Expo SDK 57 with Expo Router (file-based routing in `app/`)
+- **Framework**: Expo SDK 58 with Expo Router (file-based routing in `app/`)
 - **State**: Zustand with immer middleware (`hooks/useStore.ts`), React Query for server state
 - **API**: Axios configured in `config/axios.ts`, base URL from `EXPO_PUBLIC_API_URL`
 - **Styling**: NativeWind (TailwindCSS for React Native)

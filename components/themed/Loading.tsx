@@ -1,11 +1,11 @@
-import { ActivityIndicator, View as DefaultView } from "react-native";
+import { ActivityIndicator, ViewProps } from "react-native";
 import { ThemeProps } from "./useThemeColor";
 import { View } from "./View";
 
 import Colors from "@/constants/Colors";
 
 export type LoadingProps = ThemeProps &
-  DefaultView["props"] & {
+  ViewProps & {
     size?: number | "small" | "large";
   };
 

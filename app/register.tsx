@@ -1,4 +1,4 @@
-import { TextInput as RNTextInput } from "react-native";
+import { TextInputInstance } from "react-native";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -254,13 +254,13 @@ export default function Register() {
     [organizations.data],
   );
 
-  const firstNameRef = useRef<RNTextInput>(null);
-  const lastNameRef = useRef<RNTextInput>(null);
-  const usernameRef = useRef<RNTextInput>(null);
+  const firstNameRef = useRef<TextInputInstance>(null);
+  const lastNameRef = useRef<TextInputInstance>(null);
+  const usernameRef = useRef<TextInputInstance>(null);
   const phoneRef = useRef<PhoneInput>(null);
-  const emailRef = useRef<RNTextInput>(null);
-  const passwordRef = useRef<RNTextInput>(null);
-  const passwordConfirmRef = useRef<RNTextInput>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const passwordConfirmRef = useRef<TextInputInstance>(null);
 
   const usernameErrorCounter = useRef(0);
 
