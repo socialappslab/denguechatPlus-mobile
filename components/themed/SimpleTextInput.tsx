@@ -1,12 +1,16 @@
-import { TextInput as DefaultTextInput } from "react-native";
+import {
+  TextInput as DefaultTextInput,
+  TextInputInstance,
+  TextInputProps,
+} from "react-native";
 
 import { ThemeProps, useThemeColor } from "@/components/themed/useThemeColor";
 import { fontFamily } from "@/constants/Styles";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 
 export type SimpleTextInputProps = ThemeProps &
-  DefaultTextInput["props"] & {
-    inputRef?: React.RefObject<DefaultTextInput | null>;
+  TextInputProps & {
+    inputRef?: React.RefObject<TextInputInstance | null>;
     isSheet?: boolean;
   };
 

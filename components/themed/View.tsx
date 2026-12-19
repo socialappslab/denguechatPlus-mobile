@@ -1,9 +1,12 @@
-import { View as DefaultView } from "react-native";
+import {
+  View as DefaultView,
+  ViewProps as DefaultViewProps,
+} from "react-native";
 import { ThemeProps, useThemeColor } from "@/components/themed/useThemeColor";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
 
 export type ViewProps = ThemeProps &
-  DefaultView["props"] & { isSheet?: boolean };
+  DefaultViewProps & { isSheet?: boolean };
 
 export function View(props: ViewProps) {
   const { style, lightColor, darkColor, isSheet, ...otherProps } = props;

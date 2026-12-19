@@ -1,7 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Platform, TouchableOpacity, Pressable, TextInput } from "react-native";
+import {
+  Platform,
+  TouchableOpacity,
+  Pressable,
+  TextInputInstance,
+} from "react-native";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -49,7 +54,7 @@ export default function EditPost() {
   const [selectedPhoto, setSelectedPhoto] =
     useState<ImagePicker.ImagePickerAsset>();
   const bottomSheetModalVisibilityRef = useRef<BottomSheetModal>(null);
-  const inputRefContent = useRef<TextInput>(null);
+  const inputRefContent = useRef<TextInputInstance>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [visibility, setVisibility] = useState<PostVisibility>("public");
   const [loadingPhoto, setLoadingPhoto] = useState<boolean>(false);
@@ -351,7 +356,7 @@ export default function EditPost() {
                   primary
                   disabled={!isValid}
                   title={t("chat.actions.save")}
-                  onPress={handleSubmit(onSubmitHandler)}
+                  onPress={() => handleSubmit(onSubmitHandler)()}
                 />
               </View>
             </View>

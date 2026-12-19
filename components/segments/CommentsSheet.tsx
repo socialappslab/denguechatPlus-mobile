@@ -583,7 +583,7 @@ export default function CommentsSheet(props: CommentsSheetProps) {
               )}
               <TouchableOpacity
                 disabled={loadingPhoto || !isValid || postingComment}
-                onPress={handleSubmit(onSubmitHandler)}
+                onPress={() => handleSubmit(onSubmitHandler)()}
                 className="pt-4 pb-5 pl-6 pr-4 left-4"
               >
                 <Send disabled={loadingPhoto || !isValid || postingComment} />

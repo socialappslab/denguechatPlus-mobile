@@ -238,7 +238,7 @@ export default function Chat() {
                 <View className="py-4">
                   <Loading />
                 </View>
-              ) : null
+              ) : undefined
             }
           />
         )}

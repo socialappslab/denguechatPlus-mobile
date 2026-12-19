@@ -130,7 +130,7 @@ export default function SelectBrigade() {
                 <View className="py-4">
                   <Loading />
                 </View>
-              ) : null
+              ) : undefined
             }
           />
         )}

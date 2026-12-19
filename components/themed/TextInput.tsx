@@ -1,5 +1,7 @@
 import {
   TextInput as DefaultTextInput,
+  TextInputInstance,
+  TextInputProps as DefaultTextInputProps,
   StyleProp,
   TextStyle,
   TouchableOpacity,
@@ -15,8 +17,8 @@ import { View } from "./View";
 import Clear from "@/assets/images/icons/clear.svg";
 
 export type TextInputProps = ThemeProps &
-  DefaultTextInput["props"] & {
-    inputRef?: React.Ref<DefaultTextInput>;
+  DefaultTextInputProps & {
+    inputRef?: React.Ref<TextInputInstance>;
     search?: boolean;
     onClear?: () => void;
     isSheet?: boolean;
@@ -42,7 +44,7 @@ export function TextInput({
     "background",
   );
   const color = useThemeColor({ dark: lightColor, light: darkColor }, "text");
-  const inputRefSearch = useRef<DefaultTextInput>(null);
+  const inputRefSearch = useRef<TextInputInstance>(null);
 
   const clearText = () => {
     if (inputRefSearch.current) {
