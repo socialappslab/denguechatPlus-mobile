@@ -142,6 +142,13 @@ const config: ExpoConfig = {
         organization: "denguechatplus",
       },
     ],
+    [
+      // SDK 58 targets API 36; drop this override once SDK 59 targets 37.
+      "expo-build-properties",
+      {
+        android: { targetSdkVersion: 37 },
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
