@@ -220,23 +220,6 @@ export default function SelectHouseScreen() {
               ))}
             </View>
           )}
-
-          <View className="my-6 p-8 rounded-2xl border border-neutral-200 opacity-50">
-            <Text className="text-xl font-bold text-center mb-2">
-              {t("visit.houses.noHouses")}
-            </Text>
-            <Text className="text-center mb-6">
-              {t("visit.houses.noHousesMessage")}
-            </Text>
-            <Button
-              disabled
-              onPress={() => {
-                router.push("/new-house");
-              }}
-              title={t("visit.houses.registerNewHouse")}
-              className="bg-green-400 border-green-400"
-            />
-          </View>
         </ScrollView>
         <View className="pt-5">
           <Button

@@ -134,7 +134,7 @@ export default function Summary() {
 
     const sanitizedVisitData = {
       ...visitData,
-      house: visitData.houseId ? undefined : visitData.house,
+      house: undefined,
       visitPermissionOptionId: visit.visitPermissionOptionId,
       visitPermissionOther: visit.visitPermissionOther,
       host: visit.host,

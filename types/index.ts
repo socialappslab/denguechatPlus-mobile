@@ -211,8 +211,6 @@ export interface House {
   houseBlock?: HouseBlock;
   specialPlace?: SpecialPlace | null;
   createdBy?: CreatedBy;
-  houseBlockId?: number;
-  specialPlaceId?: number;
 }
 
 type QuestionId = string;

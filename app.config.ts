@@ -104,13 +104,6 @@ const config: ExpoConfig = {
       },
     ],
     [
-      "expo-location",
-      {
-        locationAlwaysAndWhenInUsePermission:
-          "Allow $(PRODUCT_NAME) to use your location.",
-      },
-    ],
-    [
       "expo-camera",
       {
         cameraPermission: "Allow $(PRODUCT_NAME) to access your camera",
@@ -123,14 +116,6 @@ const config: ExpoConfig = {
       {
         photosPermission:
           "Allow $(PRODUCT_NAME) to access your photos for posts",
-      },
-    ],
-    [
-      "react-native-maps",
-      {
-        iosGoogleMapsApiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS,
-        androidGoogleMapsApiKey:
-          process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID,
       },
     ],
     [

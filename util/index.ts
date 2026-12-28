@@ -112,11 +112,6 @@ export const countSetFilters = (
   }, 0);
 };
 
-export const getLanguageCode = (language: string | null): string => {
-  if (!language) return "es";
-  return language.split("-")[0];
-};
-
 export function calculatePercentage(value: number, total: number): number {
   if (total === 0) return 0;
   return (value * 100) / total;
