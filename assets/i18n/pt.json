@@ -200,6 +200,7 @@
     },
     "register": {
       "title": "Criar Conta",
+      "requiredFields": "* Campos obrigatórios.",
       "firstName": "Nome",
       "lastName": "Sobrenome",
       "email": "E-mail",
@@ -258,40 +259,11 @@
         "title": "Locais",
         "searchPlaceholder": "Pesquisar por número do local",
         "house": "Local",
-        "registerNewHouse": "Registrar um novo local",
         "specialPlace": "Lugar Especial",
         "search": "Pesquisar um local",
         "optionsTitle": "Escolha um local",
-        "noHouses": "Não encontra o local?",
-        "noHousesMessage": "Registre um novo local aqui.",
         "lastVisit": "Última visita",
         "notVisitedYet": "Ainda não visitado"
-      },
-      "newHouse": {
-        "title": "Registrar novo site",
-        "siteInformation": "Informações do site",
-        "sector": "Setor",
-        "wedge": "Cunha",
-        "houseNumber": "Número do site *",
-        "houseNumberPlaceholder": "Digite o número do site",
-        "requiredFields": "* Campos obrigatórios.",
-        "location": "Localização",
-        "addLocation": "Adicionar localização",
-        "siteTypeQuestion": "Que tipo de site é?",
-        "siteType": {
-          "house": "Casa"
-        },
-        "siteLocation": "Localização do site",
-        "addAddress": "Adicionar endereço do site",
-        "addressPlaceholder": "Digite o endereço do site",
-        "confirmLocation": "Confirmar localização",
-        "noConnection": "Você não tem conexão",
-        "noMapConnection": "Não podemos carregar o mapa porque você não tem conexão com a internet.",
-        "confirmSiteNumberTitle": "Confirmar código do site",
-        "confirmSiteNumberDescription": "Confirme com seu facilitador de brigada que o site que você vai visitar corresponde ao código do site {{code}}",
-        "validation": {
-          "siteCodeRegexError": "Este campo só pode conter letras maiúsculas e números."
-        }
       },
       "summary": {
         "siteStatus": "Status da visita",

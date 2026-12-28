@@ -200,6 +200,7 @@
     },
     "register": {
       "title": "Create Account",
+      "requiredFields": "* Required fields.",
       "firstName": "First name",
       "lastName": "Last name",
       "email": "Email",
@@ -260,40 +261,11 @@
         "title": "Sites",
         "searchPlaceholder": "Search by site number",
         "house": "Site",
-        "registerNewHouse": "Register a new site",
         "specialPlace": "Special Place",
         "search": "Search for a site",
         "optionsTitle": "Choose a site",
-        "noHouses": "Can't find the site?",
-        "noHousesMessage": "Register a new site here.",
         "lastVisit": "Last visit",
         "notVisitedYet": "Not visited yet"
-      },
-      "newHouse": {
-        "title": "Register new site",
-        "siteInformation": "Site Information",
-        "sector": "Sector",
-        "wedge": "Wedge",
-        "houseNumber": "Site Number *",
-        "houseNumberPlaceholder": "Enter the site number",
-        "requiredFields": "* Required fields.",
-        "location": "Location",
-        "addLocation": "Add location",
-        "siteTypeQuestion": "What type of site is it?",
-        "siteType": {
-          "house": "House"
-        },
-        "siteLocation": "Site Location",
-        "addAddress": "Add site address",
-        "addressPlaceholder": "Enter the site address",
-        "confirmLocation": "Confirm location",
-        "noConnection": "You have no connection",
-        "noMapConnection": "We cannot load the map because you have no internet connection.",
-        "confirmSiteNumberTitle": "Confirm site code",
-        "confirmSiteNumberDescription": "Confirm with your brigade facilitator that the site you are about to visit corresponds to site code {{code}}",
-        "validation": {
-          "siteCodeRegexError": "Field must only contain upper case letters and numbers"
-        }
       },
       "summary": {
         "siteStatus": "Status of the visit",

@@ -369,7 +369,7 @@ export default function Register() {
 
         <View className="space-y-4 mt-6">
           <Text className="font-normal text-xs">
-            {t("visit.newHouse.requiredFields")}
+            {t("register.requiredFields")}
           </Text>
           {/* TODO: Cannot use `space-y-4` directly and must wrap in a View
             first. Fix that in the component itself. */}
