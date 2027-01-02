@@ -8,9 +8,6 @@ function getQuestionnaireImageUrls(questionnaire: Questionnaire): string[] {
 
   for (const question of questionnaire.questions) {
     if (question.image?.url) urls.add(question.image.url);
-    if (question.additionalData?.image) {
-      urls.add(question.additionalData.image);
-    }
 
     for (const option of question.options) {
       if (option.image?.url) urls.add(`${option.image.url}.png`);
