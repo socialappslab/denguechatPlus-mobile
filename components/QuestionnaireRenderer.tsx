@@ -181,6 +181,8 @@ const QuestionnaireRenderer = ({
     [formattedOptions],
   );
   const [imageLoaded, setImageLoaded] = useState(false);
+  // TODO: Remove the fallback once production sends `image` for this question.
+  const splashListImage = question.image?.url ?? question.additionalData?.image;
 
   const renderOptions = useCallback(
     (option: ISelectableItem) => {
@@ -252,9 +254,9 @@ const QuestionnaireRenderer = ({
               <View
                 className={`h-52 w-52 relative mb-8 rounded-xl border-green-300 flex items-center justify-center ${!imageLoaded && "bg-green-300"}`}
               >
-                {question.additionalData.image && (
+                {splashListImage && (
                   <Image
-                    source={question.additionalData.image}
+                    source={splashListImage}
                     className="h-full w-full"
                     onLoad={() => setImageLoaded(true)}
                   />
